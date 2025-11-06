@@ -1,7 +1,7 @@
-# Simulating Ion Movements in a Penning Trap Using 4th Order Runge Kutta
+# Genius Title - Make changes to this file as we go, same template as last project
 ---
 
-## Description
+## Description (FROM PREVIOUS PROJECT)
 
 This project simulates the dynamics of singly-charged calcium ions $(Ca^+)$ in a Penning trap. We investigate how particles move inside the trap under different conditions, comparing cases with and without Coulomb interactions.
 
@@ -27,7 +27,7 @@ Before installation, make sure you have:
 - Ability to run `.cpp` files
 - Armadillo library
 
-## Installation
+## Installation (FROM PREVIOUS PROJECT)
 
 1. Clone the repository:
    ```bash
@@ -58,7 +58,7 @@ Before installation, make sure you have:
    ```
 
 
-## Folder Structure
+## Folder Structure (FROM PREVIOUS PROJECT)
 
 ### `Main_Functions/`
 - **Purpose:** Contains all `main()` functions used to run the project.
@@ -98,7 +98,7 @@ Before installation, make sure you have:
 - **Avoid:** Using the contents of this file without citing it properly
 ---
 
-## Description of Crucial Files
+## Description of Crucial Files (FROM PREVIOUS PROJECT)
 ### Files in `Classes/`
 - `Classes.h`- Header file containing the classes `Particle` and `PenningTrap` and their method declarations.
 - `Particle.cpp`- Implementation of the `Particle`-class.
@@ -115,7 +115,7 @@ Before installation, make sure you have:
 
 
 
-## Workflow
+## Workflow (FROM PREVIOUS PROJECT)
 1. Run files in `Plotting/` to generate plots from pre-computed results.
 2. (Optional) Modify initial conditions in `Main_Functions/`.
 3. Recompile and run the chosen `.cpp` file to generate new results.
