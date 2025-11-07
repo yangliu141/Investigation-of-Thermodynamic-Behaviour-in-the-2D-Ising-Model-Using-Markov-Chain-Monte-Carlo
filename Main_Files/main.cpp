@@ -36,3 +36,5 @@ int main() {
         std::cout << "Python script finished.\n";
     }
 }
+
+// Compile with:  g++ Ising.cpp main.cpp -O2 -o main.bin -larmadillo
