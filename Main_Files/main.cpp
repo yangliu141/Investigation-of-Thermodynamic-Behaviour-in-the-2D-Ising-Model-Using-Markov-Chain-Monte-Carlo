@@ -2,8 +2,8 @@
 #include <iostream>
 
 int main() {
-    int L = 2;
-    double T = 1.0;
+    int L = 20;
+    double T = 2.4;
     int cycles = 1e5;
 
     std::random_device rd;
@@ -21,7 +21,7 @@ int main() {
     double C_v = model.specific_heat(mean_eps_sq, mean_eps);
     double chi = model.susceptibility(mean_m_sq, mean_abs_m);
 
-    std::cout << "Results after " << cycles << " cycles at T = " << T << " for L = " << L << ":\n";
+    std::cout << "\nResults after " << cycles << " cycles at T = " << T << " for L = " << L << ":\n";
     std::cout << "⟨ε⟩ = " << results(0) << "\n";
     std::cout << "⟨|m|⟩ = " << results(2) << "\n";
     std::cout << "C_v/N = " << C_v << "\n";
