@@ -3,6 +3,7 @@
 #include <iostream>
 #include <cmath>
 #include <random>
+#include <iomanip>
 
 Ising::Ising(int L_in, double T_in) {
 
@@ -121,10 +122,23 @@ arma::vec Ising::run_MCMC(int n_cycles, std::mt19937 &rng, double &mean_eps, dou
     mean_m_sq = 0.0;
 
     for (int c = 0; c < n_cycles; ++c) {
-        // Print out status every 10%
-        if (c % (n_cycles / 10) == 0) {
-            std::cout << "Cycle " << c << " / " << n_cycles << "\n";
+        
+        /// Progress bar every 1% (or adjust frequency)
+        if (c % (n_cycles / 100) == 0) {
+            double progress = 100.0 * c / n_cycles;
+            int barWidth = 50; // length of the bar in characters
+            int pos = static_cast<int>(barWidth * progress / 100.0);
+
+            std::cout << "\r["; // carriage return overwrites line
+            for (int i = 0; i < barWidth; ++i) {
+                if (i < pos) std::cout << "=";
+                else if (i == pos) std::cout << ">";
+                else std::cout << " ";
+            }
+            std::cout << "] " << std::fixed << std::setprecision(1)
+                    << progress << " %" << std::flush;
         }
+
         // One MC cycle: N attempted spin flips
         for (int n = 0; n < N; ++n) {
             double dE = Metropolis_step(rng);
@@ -146,7 +160,7 @@ arma::vec Ising::run_MCMC(int n_cycles, std::mt19937 &rng, double &mean_eps, dou
     mean_m_sq /= static_cast<double>(n_cycles);
 
     // Save the epsilon values used for histogram
-    epsilon_vals.save("epsilon_vals.csv", arma::csv_ascii);
+    epsilon_vals.save("../Results/epsilon_vals.csv", arma::csv_ascii);
 
     return {mean_eps, mean_eps_sq, mean_abs_m, mean_m_sq};
 }
