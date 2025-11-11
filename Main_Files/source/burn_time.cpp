@@ -3,13 +3,13 @@
 #include <utility>   // for std::pair
 
 std::pair<std::vector<double>, std::vector<double>>
-create_data(int L, double T, int cycles) {
+create_data(int L, double T, int cycles, bool ordered) {
 
 
     std::random_device rd;
     std::mt19937 rng(rd());
     Ising model(L, T);
-    model.initialize(false);
+    model.initialize(ordered);
     model.run_MCMC(cycles, rng);
 
     // Return both vectors: (instantaneous energy, average energy)
@@ -23,10 +23,10 @@ int main(){
     int cycles = 100000;
     arma::mat ord_state = arma::ones<arma::mat>(L, L);
     arma::mat rand_state =  2 * arma::randi<arma::mat>(L, L, arma::distr_param(0, 1)) - 1;
-    std::pair<std::vector<double>, std::vector<double>> t1rand = create_data(L,T1, cycles);
-    std::pair<std::vector<double>, std::vector<double>> t1ord = create_data(L,T1, cycles);
-    std::pair<std::vector<double>, std::vector<double>> t2rand = create_data(L,T2, cycles);
-    std::pair<std::vector<double>, std::vector<double>> t2ord = create_data(L,T2, cycles);
+    std::pair<std::vector<double>, std::vector<double>> t1rand = create_data(L,T1, cycles,false);
+    std::pair<std::vector<double>, std::vector<double>> t1ord = create_data(L,T1, cycles,true);
+    std::pair<std::vector<double>, std::vector<double>> t2rand = create_data(L,T2, cycles,false);
+    std::pair<std::vector<double>, std::vector<double>> t2ord = create_data(L,T2, cycles,true);
    
     
     std::ofstream outfile("cycles_vs_energy.txt");

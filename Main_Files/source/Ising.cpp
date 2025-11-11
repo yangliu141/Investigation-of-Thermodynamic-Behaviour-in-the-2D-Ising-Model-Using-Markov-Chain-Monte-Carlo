@@ -164,7 +164,8 @@ arma::vec Ising::run_MCMC(int n_cycles, std::mt19937 &rng) {
     mean_m_sq /= static_cast<double>(n_cycles);
 
     // Save the epsilon values used for histogram
-    epsilon_vals.save("../Results/epsilon_vals.csv", arma::csv_ascii);
+    /*epsilon_vals.save("../Results/epsilon_vals.csv", arma::csv_ascii);*/
+
 
     return {mean_eps, mean_eps_sq, mean_abs_m, mean_m_sq};
 }

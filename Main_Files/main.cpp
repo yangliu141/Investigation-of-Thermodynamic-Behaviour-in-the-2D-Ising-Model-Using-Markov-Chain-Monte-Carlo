@@ -12,14 +12,13 @@ int main() {
     Ising model(L, T);
     model.initialize(false); // true: ordered initial state
 
-    double mean_eps, mean_abs_m, mean_eps_sq, mean_m_sq;
 
     // Returns per-spin values
-    arma::vec results = model.run_MCMC(cycles, rng, mean_eps, mean_eps_sq, mean_abs_m, mean_m_sq);
+    arma::vec results = model.run_MCMC(cycles, rng);
 
     // Calculate heat capacity and susceptibility
-    double C_v = model.specific_heat(mean_eps_sq, mean_eps);
-    double chi = model.susceptibility(mean_m_sq, mean_abs_m);
+    double C_v = model.specific_heat(model.mean_eps_sq, model.mean_eps);
+    double chi = model.susceptibility(model.mean_m_sq, model.mean_abs_m);
 
     std::cout << "\nResults after " << cycles << " cycles at T = " << T << " for L = " << L << ":\n";
     std::cout << "⟨ε⟩ = " << results(0) << "\n";
