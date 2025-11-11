@@ -17,6 +17,14 @@ public:
     arma::Mat<int> S; // Spin matrix (values -1 or +1)
     double w[5]; // stores exp(-beta * ΔE) for ΔE = {-8J, -4J, 0, 4J, 8J}
 
+    double mean_eps;
+    double mean_eps_sq;
+    double mean_abs_m;
+    double mean_m_sq;
+
+    std::vector<double> energy_per_cycle;
+    std::vector<double> energy_avg_per_cycle;
+
     // Constructor
     Ising(int L_in, double T_in);
 
@@ -47,7 +55,9 @@ public:
     double susceptibility(double mag_sq_avg, double mag_avg) const;
 
     // Run MCMC simulation for n_cycles, returning mean energy and mean abs magnetization
-    arma::vec run_MCMC(int n_cycles, std::mt19937 &rng, double &mean_eps, double &mean_eps_sq, double &mean_abs_m, double &mean_m_sq);
+    //arma::vec run_MCMC(int n_cycles, std::mt19937 &rng, double &mean_eps, double &mean_eps_sq, double &mean_abs_m, double &mean_m_sq);
+    arma::vec run_MCMC(int n_cycles, std::mt19937 &rng);
 };
+
 
 #endif // ISING_H

@@ -1,12 +1,16 @@
-#include "Classes.h"
+#include "Ising.h"
 #include <armadillo>
 #include <utility>   // for std::pair
 
 std::pair<std::vector<double>, std::vector<double>>
-create_data(int L, double T, const arma::mat& state, int cycles) {
+create_data(int L, double T, int cycles) {
 
-    IsingModel model(T, L, state);
-    model.MCMC(cycles);
+
+    std::random_device rd;
+    std::mt19937 rng(rd());
+    Ising model(L, T);
+    model.initialize(false);
+    model.run_MCMC(cycles, rng);
 
     // Return both vectors: (instantaneous energy, average energy)
     return {model.energy_per_cycle, model.energy_avg_per_cycle};
@@ -16,13 +20,13 @@ int main(){
     int L = 20;
     double T1 = 1.0;
     double T2 = 2.4;
-    int cycles = 10000;
+    int cycles = 100000;
     arma::mat ord_state = arma::ones<arma::mat>(L, L);
     arma::mat rand_state =  2 * arma::randi<arma::mat>(L, L, arma::distr_param(0, 1)) - 1;
-    std::pair<std::vector<double>, std::vector<double>> t1rand = create_data(L,T1,rand_state, cycles);
-    std::pair<std::vector<double>, std::vector<double>> t1ord = create_data(L,T1,ord_state, cycles);
-    std::pair<std::vector<double>, std::vector<double>> t2rand = create_data(L,T2,rand_state, cycles);
-    std::pair<std::vector<double>, std::vector<double>> t2ord = create_data(L,T2,ord_state, cycles);
+    std::pair<std::vector<double>, std::vector<double>> t1rand = create_data(L,T1, cycles);
+    std::pair<std::vector<double>, std::vector<double>> t1ord = create_data(L,T1, cycles);
+    std::pair<std::vector<double>, std::vector<double>> t2rand = create_data(L,T2, cycles);
+    std::pair<std::vector<double>, std::vector<double>> t2ord = create_data(L,T2, cycles);
    
     
     std::ofstream outfile("cycles_vs_energy.txt");
@@ -39,7 +43,7 @@ int main(){
 
 
 /*
-g++ -std=c++17 MCMC.cpp burn_time.cpp -o validation \
+g++ -std=c++17 Ising.cpp burn_time.cpp -o main \
     -I/usr/local/armadillo/include \
     -L/usr/local/armadillo/lib \
     -larmadillo \

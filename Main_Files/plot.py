@@ -28,6 +28,7 @@ def plot_energy(file, title, save = False):
     plt.plot(n_MC_cycles, mean_eps_T24_u, '-', linewidth=2.0, color='#e41a1c', label='$T=2.4$ $J/k_{B}$, unordered')
     plt.plot(n_MC_cycles, mean_eps_T24_o, '-', linewidth=2.0, color='#984ea3', label='$T=2.4$ $J/k_{B}$, ordered')
 
+    plt.xscale('log')
     plt.xlabel("Monte Carlo cycles", fontsize=12)
     plt.ylabel("Energy per spin", fontsize=12)
     if title:
@@ -36,8 +37,8 @@ def plot_energy(file, title, save = False):
     if save:
         base = os.path.splitext(os.path.basename(file))[0]
         pdf_name = f"{base}.pdf"
-        plt.savefig(f"Results/{pdf_name}")
+        plt.savefig(f"{pdf_name}")
     plt.show()
 
 
-plot_energy("cycles_vs_energy.txt","Test",False)
+plot_energy("cycles_vs_energy.txt","Test",True)
