@@ -43,7 +43,8 @@ int main(){
 
 
 /*
-g++ -std=c++17 Ising.cpp burn_time.cpp -o main \
+g++ -std=c++17 Main_Files/source/.cpp -o main \
+    -IMain_Files/include \
     -I/usr/local/armadillo/include \
     -L/usr/local/armadillo/lib \
     -larmadillo \
