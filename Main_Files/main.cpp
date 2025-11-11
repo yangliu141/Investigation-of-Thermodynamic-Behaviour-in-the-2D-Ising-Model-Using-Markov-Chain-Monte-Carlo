@@ -29,7 +29,7 @@ int main() {
 
     // Run the Python script to plot the results
     std::cout << "Running Python script histogram.py...\n";
-    int ret = system("python histogram.py");
+    int ret = system("python ./plotting/histogram.py");
     if (ret != 0) {
         std::cerr << "Python script failed to run.\n";
     } else {
@@ -37,4 +37,5 @@ int main() {
     }
 }
 
-// Compile with:  g++ Ising.cpp main.cpp -O2 -o main.bin -larmadillo
+// Compile with:  g++ source/ising.cpp -Iinclude main.cpp -o main.bin -larmadillo
+    //when the project is complete, hopefully: g++ source/*.cpp -Iinclude main.cpp -o main.bin -larmadillo
