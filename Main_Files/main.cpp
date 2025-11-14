@@ -1,10 +1,22 @@
 #include "Ising.h"
 #include <iostream>
+#include <sstream>
+#include <iomanip>
 
-int main() {
+int main(int argc, char* argv[]) {
     int L = 20;
     double T = 2.4;
     int cycles = 1e5;
+
+    // Add command line argument parsing
+    if (argc > 1) {
+        T = std::stod(argv[1]);
+        std::cout << "Temperature set to " << T << "\n";
+    }
+    if (argc > 2) {
+        cycles = std::stoi(argv[2]);
+        std::cout << "Number of cycles set to " << cycles << "\n";
+    }
 
     std::random_device rd;
     std::mt19937 rng(rd());
@@ -34,16 +46,28 @@ int main() {
     // Run the Python script to plot the results
     std::vector<double> epsilon_per_cycle = model.energy_per_cycle;
 
+    
     // Save energy_per_cycle to a CSV file for Python plotting
+    std::ostringstream ss;
+    ss << std::fixed << std::setprecision(2) << T;
+    std::string temp_str = ss.str();
+
     arma::vec energy_vec(epsilon_per_cycle);
-    energy_vec.save("../Results/epsilon_vals.csv", arma::csv_ascii);
+    energy_vec.save("../Results/epsilon_vals_" + temp_str + ".csv", arma::csv_ascii);
 
     std::cout << "Running Python script histogram.py...\n";
-    int ret = system("python ./plotting/histogram.py");
+    int ret = system(("python ./plotting/histogram.py " + temp_str + " " + std::to_string(cycles)).c_str());
     if (ret != 0) {
         std::cerr << "Python script failed to run.\n";
     } else {
         std::cout << "Python script finished.\n";
+    }
+
+    int ret2 = system(("rm ../Results/epsilon_vals_" + temp_str + ".csv").c_str());
+    if (ret2 != 0) {
+        std::cerr << "Failed to delete temporary CSV file.\n";
+    } else {
+        std::cout << "Temporary CSV file deleted.\n";
     }
 }
 
