@@ -13,20 +13,31 @@ int main() {
     model.initialize(false); // true: ordered initial state
 
 
-    // Returns per-spin values
-    arma::vec results = model.run_MCMC(cycles, rng);
+    model.run_MCMC(cycles, rng);
+
+    // Update the results thing
+    double mean_eps = model.mean_eps;
+    double mean_eps_sq = model.mean_eps_sq;
+    double mean_abs_m = model.mean_abs_m;
+    double mean_m_sq = model.mean_m_sq;
 
     // Calculate heat capacity and susceptibility
     double C_v = model.specific_heat(model.mean_eps_sq, model.mean_eps);
     double chi = model.susceptibility(model.mean_m_sq, model.mean_abs_m);
 
     std::cout << "\nResults after " << cycles << " cycles at T = " << T << " for L = " << L << ":\n";
-    std::cout << "⟨ε⟩ = " << results(0) << "\n";
-    std::cout << "⟨|m|⟩ = " << results(2) << "\n";
+    std::cout << "⟨ε⟩ = " << mean_eps << "\n";
+    std::cout << "⟨|m|⟩ = " << mean_abs_m << "\n";
     std::cout << "C_v/N = " << C_v << "\n";
     std::cout << "χ/N = " << chi << "\n";
 
     // Run the Python script to plot the results
+    std::vector<double> epsilon_per_cycle = model.energy_per_cycle;
+
+    // Save energy_per_cycle to a CSV file for Python plotting
+    arma::vec energy_vec(epsilon_per_cycle);
+    energy_vec.save("../Results/epsilon_vals.csv", arma::csv_ascii);
+
     std::cout << "Running Python script histogram.py...\n";
     int ret = system("python ./plotting/histogram.py");
     if (ret != 0) {

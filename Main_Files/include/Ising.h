@@ -55,8 +55,7 @@ public:
     double susceptibility(double mag_sq_avg, double mag_avg) const;
 
     // Run MCMC simulation for n_cycles, returning mean energy and mean abs magnetization
-    //arma::vec run_MCMC(int n_cycles, std::mt19937 &rng, double &mean_eps, double &mean_eps_sq, double &mean_abs_m, double &mean_m_sq);
-    arma::vec run_MCMC(int n_cycles, std::mt19937 &rng);
+    void run_MCMC(int n_cycles, std::mt19937 &rng);
 };
 
 
