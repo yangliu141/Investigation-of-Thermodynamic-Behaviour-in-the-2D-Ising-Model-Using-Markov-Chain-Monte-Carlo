@@ -1,7 +1,9 @@
 #include "Ising.h"
+#include "functions.h"
 #include <iostream>
 #include <sstream>
 #include <iomanip>
+#include <utility>   // for std::pair
 
 int main(int argc, char* argv[]) {
     int L = 20;
@@ -9,13 +11,22 @@ int main(int argc, char* argv[]) {
     int cycles = 1e5;
 
     // Add command line argument parsing
-    if (argc > 1) {
-        T = std::stod(argv[1]);
+    if (argc < 2){
+        std::cout << "Usage: './main.bin x opt:T opt:Nc opt:L' where x is the problem, T is temperature, Nc is number of cycles, and the lattice is LxL dimensions";
+        return 1;
+    }
+    int prob = std::stoi(argv[1]);
+    if (argc > 2) {
+        T = std::stod(argv[2]);
         std::cout << "Temperature set to " << T << "\n";
     }
-    if (argc > 2) {
-        cycles = std::stoi(argv[2]);
+    if (argc > 3) {
+        cycles = std::stoi(argv[3]);
         std::cout << "Number of cycles set to " << cycles << "\n";
+    }
+    if (argc > 4) {
+        L = std::stoi(argv[3]);
+        std::cout << "Lattice size set to " << L << "x" << L << "\n";
     }
 
     std::random_device rd;
@@ -24,51 +35,92 @@ int main(int argc, char* argv[]) {
     Ising model(L, T);
     model.initialize(false); // true: ordered initial state
 
+    if (prob == 4){
+        model.run_MCMC(cycles, rng);
 
-    model.run_MCMC(cycles, rng);
+        // Update the results thing
+        double mean_eps = model.mean_eps;
+        double mean_eps_sq = model.mean_eps_sq;
+        double mean_abs_m = model.mean_abs_m;
+        double mean_m_sq = model.mean_m_sq;
 
-    // Update the results thing
-    double mean_eps = model.mean_eps;
-    double mean_eps_sq = model.mean_eps_sq;
-    double mean_abs_m = model.mean_abs_m;
-    double mean_m_sq = model.mean_m_sq;
+        // Calculate heat capacity and susceptibility
+        double C_v = model.specific_heat(model.mean_eps_sq, model.mean_eps);
+        double chi = model.susceptibility(model.mean_m_sq, model.mean_abs_m);
 
-    // Calculate heat capacity and susceptibility
-    double C_v = model.specific_heat(model.mean_eps_sq, model.mean_eps);
-    double chi = model.susceptibility(model.mean_m_sq, model.mean_abs_m);
+        std::cout << "\nResults after " << cycles << " cycles at T = " << T << " for L = " << L << ":\n";
+        std::cout << "⟨ε⟩ = " << mean_eps << "\n";
+        std::cout << "⟨|m|⟩ = " << mean_abs_m << "\n";
+        std::cout << "C_v/N = " << C_v << "\n";
+        std::cout << "χ/N = " << chi << "\n";
 
-    std::cout << "\nResults after " << cycles << " cycles at T = " << T << " for L = " << L << ":\n";
-    std::cout << "⟨ε⟩ = " << mean_eps << "\n";
-    std::cout << "⟨|m|⟩ = " << mean_abs_m << "\n";
-    std::cout << "C_v/N = " << C_v << "\n";
-    std::cout << "χ/N = " << chi << "\n";
+        // Run the Python script to plot the results
+        std::vector<double> epsilon_per_cycle = model.energy_per_cycle;
 
-    // Run the Python script to plot the results
-    std::vector<double> epsilon_per_cycle = model.energy_per_cycle;
+        
+        // Save energy_per_cycle to a CSV file for Python plotting
+        std::ostringstream ss;
+        ss << std::fixed << std::setprecision(2) << T;
+        std::string temp_str = ss.str();
 
+        arma::vec energy_vec(epsilon_per_cycle);
+        energy_vec.save("../Results/epsilon_vals_" + temp_str + ".csv", arma::csv_ascii);
+
+        std::cout << "Running Python script histogram.py...\n";
+        int ret = system(("python ./plotting/histogram.py " + temp_str + " " + std::to_string(cycles)).c_str());
+        if (ret != 0) {
+            std::cerr << "Python script failed to run.\n";
+        } else {
+            std::cout << "Python script finished.\n";
+        }
+
+        int ret2 = system(("rm ../Results/epsilon_vals_" + temp_str + ".csv").c_str());
+        if (ret2 != 0) {
+            std::cerr << "Failed to delete temporary CSV file.\n";
+        } else {
+            std::cout << "Temporary CSV file deleted.\n";
+        }
+    }
+    if (prob ==5)
+    {
+        int L = 20;
+        double T1 = 1.0;
+        double T2 = 2.4;
+        int cycles = 100000;
+        arma::mat ord_state = arma::ones<arma::mat>(L, L);
+        arma::mat rand_state =  2 * arma::randi<arma::mat>(L, L, arma::distr_param(0, 1)) - 1;
+        std::pair<std::vector<double>, std::vector<double>> t1rand = create_data(L,T1, cycles,false);
+        std::pair<std::vector<double>, std::vector<double>> t1ord = create_data(L,T1, cycles,true);
+        std::pair<std::vector<double>, std::vector<double>> t2rand = create_data(L,T2, cycles,false);
+        std::pair<std::vector<double>, std::vector<double>> t2ord = create_data(L,T2, cycles,true);
     
-    // Save energy_per_cycle to a CSV file for Python plotting
-    std::ostringstream ss;
-    ss << std::fixed << std::setprecision(2) << T;
-    std::string temp_str = ss.str();
+        
+        std::ofstream outfile("results/cycles_vs_energy.txt");
+        outfile << "# cycles  eps_T10_u  mean_eps_T10_u  eps_T10_o  mean_eps_T10_o  eps_T24_u  mean_eps_T24_u  eps_T24_o   mean_eps_T24_o\n";
+        for (size_t i = 0; i < cycles; ++i) {
+            outfile << i << " "
+                    << t1rand.first[i] << " " << t1rand.second[i] << " "
+                    << t1ord.first[i]  << " " << t1ord.second[i]  << " "
+                    << t2rand.first[i] << " " << t2rand.second[i] << " "
+                    << t2ord.first[i]  << " " << t2ord.second[i]  << "\n";
+        }
+        outfile.close();
+        std::cout << "Running Python script burnin.py...\n";
+        int ret = system("python ./plotting/burnin.py");
+        if (ret != 0) {
+            std::cerr << "Python script failed to run.\n";
+        } else {
+            std::cout << "Python script finished.\n";
+        }
 
-    arma::vec energy_vec(epsilon_per_cycle);
-    energy_vec.save("../Results/epsilon_vals_" + temp_str + ".csv", arma::csv_ascii);
-
-    std::cout << "Running Python script histogram.py...\n";
-    int ret = system(("python ./plotting/histogram.py " + temp_str + " " + std::to_string(cycles)).c_str());
-    if (ret != 0) {
-        std::cerr << "Python script failed to run.\n";
-    } else {
-        std::cout << "Python script finished.\n";
+        int ret2 = system("rm ../Results/cycles_vs_energy.txt");
+        if (ret2 != 0) {
+            std::cerr << "Failed to delete temporary file.\n";
+        } else {
+            std::cout << "Temporary file deleted.\n";
+        }
     }
 
-    int ret2 = system(("rm ../Results/epsilon_vals_" + temp_str + ".csv").c_str());
-    if (ret2 != 0) {
-        std::cerr << "Failed to delete temporary CSV file.\n";
-    } else {
-        std::cout << "Temporary CSV file deleted.\n";
-    }
 }
 
 // Compile with:  g++ source/ising.cpp -Iinclude main.cpp -o main.bin -larmadillo

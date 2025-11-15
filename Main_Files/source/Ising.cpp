@@ -99,7 +99,7 @@ double Ising::magnetization_per_spin() const {
 
 // Compute the specific heat and susceptibility per spin  
 double Ising::specific_heat(double energy_sq_avg, double energy_avg) const {
-    return (energy_sq_avg - energy_avg * energy_avg) * beta * beta * static_cast<double>(N);
+    return (energy_sq_avg - energy_avg * energy_avg) * beta / T * static_cast<double>(N); // wrong formula? underestimateas by 1/Kb
 }
 
 double Ising::susceptibility(double mag_sq_avg, double mag_avg) const {
