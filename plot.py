@@ -1,6 +1,17 @@
 import numpy as np
 import matplotlib.pyplot as plt
 import os
+import matplotlib as mpl
+
+mpl.rcParams.update({
+    "text.usetex": True,              # use LaTeX for all text
+    "font.family": "serif",           # default LaTeX serif font
+    "font.size": 12,                  # match Overleaf article font
+    "axes.labelsize": 12,
+    "legend.fontsize": 11,
+    "xtick.labelsize": 10,
+    "ytick.labelsize": 10,
+})
 
 def plot_energy(file, title, save = False):
     """
