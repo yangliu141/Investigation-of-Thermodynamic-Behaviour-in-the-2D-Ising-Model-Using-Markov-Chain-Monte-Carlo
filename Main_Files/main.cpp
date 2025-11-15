@@ -124,6 +124,10 @@ int main(int argc, char* argv[]) {
             std::cout << "Temporary CSV file deleted.\n";
         }
     }
+    if (prob == 7){
+        //plan: loop over different T values and do task 4 (without printing).
+        //then simply test time by running with different thread counts
+    }
 }
 
 // Compile with:  g++ source/ising.cpp -Iinclude main.cpp -o main.bin -larmadillo
