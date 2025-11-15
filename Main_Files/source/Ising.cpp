@@ -107,14 +107,12 @@ double Ising::susceptibility(double mag_sq_avg, double mag_avg) const {
 }
 
 // Run MCMC simulation for n_cycles, returning mean energy and mean abs magnetization
-arma::vec Ising::run_MCMC(int n_cycles, std::mt19937 &rng) {
+void Ising::run_MCMC(int n_cycles, std::mt19937 &rng) {
     // Here we update the mean_eps and mean_abs_m directly
     // Returns per-spin values
 
     double E = total_energy();
     double M = total_magnetization();
-    arma::vec epsilon_vals(n_cycles);
-
 
     for (int c = 0; c < n_cycles; ++c) {
         
@@ -146,8 +144,6 @@ arma::vec Ising::run_MCMC(int n_cycles, std::mt19937 &rng) {
         mean_eps_sq += (E*E)/(N*N);
         mean_abs_m += std::abs(M)/N;
         mean_m_sq += (M*M)/(N*N);
-        epsilon_vals(c) = E/N; // Store energy per spin for this cycle
-
         energy_per_cycle.push_back(E / N); // energy per spin
 
         // compute running average
@@ -162,10 +158,5 @@ arma::vec Ising::run_MCMC(int n_cycles, std::mt19937 &rng) {
     mean_eps_sq /= static_cast<double>(n_cycles);
     mean_abs_m /= static_cast<double>(n_cycles);
     mean_m_sq /= static_cast<double>(n_cycles);
-
-    // Save the epsilon values used for histogram
-    /*epsilon_vals.save("../Results/epsilon_vals.csv", arma::csv_ascii);*/
-
-
-    return {mean_eps, mean_eps_sq, mean_abs_m, mean_m_sq};
+    
 }
