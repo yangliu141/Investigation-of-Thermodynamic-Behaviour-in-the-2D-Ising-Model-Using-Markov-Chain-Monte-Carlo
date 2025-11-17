@@ -111,6 +111,13 @@
     "vector": "cpp",
     "memory": "cpp",
     "algorithm": "cpp",
-    "chrono": "cpp"
+    "chrono": "cpp",
+    "__config": "cpp",
+    "__threading_support": "cpp",
+    "condition_variable": "cpp",
+    "cstddef": "cpp",
+    "numbers": "cpp",
+    "ostream": "cpp",
+    "tuple": "cpp"
   }
 }

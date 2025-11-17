@@ -162,21 +162,23 @@ int main(int argc, char* argv[]) {
         //for lattice size L=40,60,80,100,
         //perform evolutions for 16 temperatures (parallelized over 8 threads by default)
         //calculate parameters and plot
-        std::vector<int> Ls = {40};//,60,80,100};
+        std::vector<int> Ls = {40, 60, 80, 100};//,60,80,100};
         int temps = 16; //number of temperatures to test
         double bottom = 2.1; //bottom temperature
         double top = 2.4; //top temperature
+        double dt = (top-bottom)/(temps-1);
         std::vector<double> mean_eps(temps);
         std::vector<double> mean_abs_m(temps);
         std::vector<double> C_v(temps);
         std::vector<double> chi(temps);
+        std::string ss = ""; //for running python file later
         for(int L : Ls)
         {
+            
             omp_set_num_threads(threads);
             #pragma omp parallel
             {
                 std::mt19937 local_rng(seed + omp_get_thread_num());
-                double dt = (top-bottom)/(temps-1);
                 #pragma omp for
                 for(int i = 0; i < temps; i++)
                 {
@@ -193,8 +195,37 @@ int main(int argc, char* argv[]) {
                     chi[i] = (model.susceptibility(model.mean_m_sq, model.mean_abs_m));
                 }
             }
-            
+            std::ofstream file("../Results/" + std::to_string(L) + ".csv");
+            file << "T,mean_eps,mean_abs_m,C_v,chi\n";
+            for (int i = 0; i < temps; i++){
+                file << bottom + i*dt << ',';
+                file << mean_eps[i] << ',';
+                file << mean_abs_m[i] << ',';
+                file << C_v[i] << ',';
+                file << chi[i] << "\n";
+            }
+            file.close();
+
+            ss += std::to_string(L) + " ";
         }
+        ss.pop_back();
+        std::cout << "Running Python script phase.py...\n";
+        int ret = system(("python ./plotting/phase.py " + ss).c_str());
+        if (ret != 0) {
+            std::cerr << "Python script failed to run.\n";
+        } else {
+            std::cout << "Python script finished.\n";
+        }
+        /*
+        for (int L : Ls){
+            int ret2 = system(("../Results/" + std::to_string(L) + ".csv").c_str());
+            if (ret2 != 0) {
+                std::cerr << "Failed to delete temporary CSV file.\n";
+            } else {
+                std::cout << "Temporary CSV file deleted.\n";
+            }
+        }
+        */
     }
 }
 
