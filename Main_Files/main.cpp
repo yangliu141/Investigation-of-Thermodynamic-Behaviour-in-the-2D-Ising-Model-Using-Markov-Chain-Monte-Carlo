@@ -4,19 +4,25 @@
 #include <sstream>
 #include <iomanip>
 #include <utility>   // for std::pair
+#include "omp.h"
+#include <chrono>
 
 int main(int argc, char* argv[]) {
     int L = 20;
     double T = 2.4;
     int cycles = 1e5;
+    int threads = 8;
 
     // Add command line argument parsing
-    if (argc < 3){
-        std::cout << "Usage: './main.bin x thr opt:T opt:Nc opt:L' where x is the problem, thr is the number of threads, T is temperature, Nc is number of cycles, and the lattice is LxL dimensions";
+    if (argc < 2){
+        std::cout << "Usage: './main.bin x opt:thr opt:T opt:Nc opt:L' where x is the problem, thr is the number of threads, T is temperature, Nc is number of cycles, and the lattice is LxL dimensions";
         return 1;
     }
     int prob = std::stoi(argv[1]);
-    int threads = std::stoi(argv[2]);
+    if (argc > 2){
+        int threads = std::stoi(argv[2]);
+        std::cout << "Number of threads set to " << threads << "\n";
+    }
     if (argc > 3) {
         T = std::stod(argv[3]);
         std::cout << "Temperature set to " << T << "\n";
@@ -31,12 +37,12 @@ int main(int argc, char* argv[]) {
     }
 
     std::random_device rd;
-    std::mt19937 rng(rd());
-
-    Ising model(L, T);
-    model.initialize(false); // true: ordered initial state
+    int rdnum = rd();
+    std::mt19937 rng(rdnum);
 
     if (prob == 4){
+        Ising model(L, T);
+        model.initialize(false); // true: ordered initial state
         model.run_MCMC(cycles, rng);
 
         // Update the results thing
@@ -69,7 +75,7 @@ int main(int argc, char* argv[]) {
         std::pair<std::vector<double>, std::vector<double>> t2ord = create_data(L,T2, cycles,true);
     
         
-        std::ofstream outfile("results/cycles_vs_energy.txt");
+        std::ofstream outfile("../Results/cycles_vs_energy.txt");
         outfile << "# cycles  eps_T10_u  mean_eps_T10_u  eps_T10_o  mean_eps_T10_o  eps_T24_u  mean_eps_T24_u  eps_T24_o   mean_eps_T24_o\n";
         for (size_t i = 0; i < cycles; ++i) {
             outfile << i << " "
@@ -95,6 +101,8 @@ int main(int argc, char* argv[]) {
         }
     }
     if (prob == 6){
+        Ising model(L, T);
+        model.initialize(false); // true: ordered initial state
         model.run_MCMC(cycles, rng);
 
         // Run the Python script to plot the results
@@ -127,8 +135,32 @@ int main(int argc, char* argv[]) {
     if (prob == 7){
         //plan: loop over different T values and do task 4 (without printing).
         //then simply test time by running with different thread counts
+
+        std::vector<double> temps = {1.0,2.0,3.0,4.0};
+        std::vector<int> nums_threads = {1, threads};
+        for (int num_threads : nums_threads){
+            auto start = std::chrono::high_resolution_clock::now();
+            omp_set_num_threads(num_threads);
+            #pragma omp parallel
+            {
+                std::mt19937 local_rng(rdnum + omp_get_thread_num());
+                #pragma omp for
+                for(int i = 0; i < static_cast<int>(temps.size()); i++)
+                {
+                    double temp = temps[i];
+                    Ising model(L, temp);
+                    model.initialize(false); // true: ordered initial state
+                    model.run_MCMC(cycles, local_rng);
+                }
+            }
+            auto end = std::chrono::high_resolution_clock::now();
+            auto elapsed = std::chrono::duration_cast<std::chrono::seconds>(end-start);
+            num_threads = std::min(num_threads, static_cast<int>(temps.size()));
+            std::cout << "Elapsed duration for " << num_threads << " threads: " << elapsed.count() << "s\n";
+        }
     }
 }
 
-// Compile with:  g++ source/ising.cpp -Iinclude main.cpp -o main.bin -larmadillo
-// use with:   ./main.bin x thr opt:T opt:Nc opt:L' where x is the problem, thr is the number of threads, T is temperature, Nc is number of cycles, and the lattice is LxL dimensions
+// on mac, install GNU compiler and armadillo using brew. 
+    //compile with with: g++-12 source/*.cpp -o main.bin -Iinclude main.cpp -I/opt/homebrew/include -L/opt/homebrew/lib -std=c++20 -larmadillo -fopenmp
+// run with:   ./main.bin x thr opt:T opt:Nc opt:L' where x is the problem, thr is the number of threads, T is temperature, Nc is number of cycles, and the lattice is LxL dimensions

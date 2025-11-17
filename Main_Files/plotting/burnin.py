@@ -52,4 +52,4 @@ def plot_energy(file, title, save = False):
     plt.show()
 
 
-plot_energy("cycles_vs_energy.txt","Test",True)
+plot_energy("../cycles_vs_energy.txt","Test",True)
