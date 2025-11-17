@@ -159,9 +159,47 @@ int main(int argc, char* argv[]) {
         }
     }
     if (prob == 8){
-        
+        //for lattice size L=40,60,80,100,
+        //perform evolutions for 16 temperatures (parallelized over 8 threads by default)
+        //calculate parameters and plot
+        std::vector<int> Ls = {40};//,60,80,100};
+        int temps = 16; //number of temperatures to test
+        double bottom = 2.1; //bottom temperature
+        double top = 2.4; //top temperature
+        std::vector<double> mean_eps(temps);
+        std::vector<double> mean_abs_m(temps);
+        std::vector<double> C_v(temps);
+        std::vector<double> chi(temps);
+        for(int L : Ls)
+        {
+            omp_set_num_threads(threads);
+            #pragma omp parallel
+            {
+                std::mt19937 local_rng(seed + omp_get_thread_num());
+                double dt = (top-bottom)/(temps-1);
+                #pragma omp for
+                for(int i = 0; i < temps; i++)
+                {
+                    double T = bottom + i*dt;
+                    Ising model(L, T);
+                    model.initialize(false);
+                    model.run_MCMC(cycles, local_rng);
+
+                    double temp_mean_eps = model.mean_eps;
+                    mean_eps[i] = (temp_mean_eps);
+                    double temp_mean_abs = model.mean_abs_m;
+                    mean_abs_m[i] = (temp_mean_abs);
+                    C_v[i] = (model.specific_heat(model.mean_eps_sq, model.mean_eps));
+                    chi[i] = (model.susceptibility(model.mean_m_sq, model.mean_abs_m));
+                }
+            }
+            
+        }
     }
 }
+
+
+
 
 // on mac, install GNU compiler and armadillo using brew. 
     //compile with with: g++-12 source/*.cpp -o main.bin -Iinclude main.cpp -I/opt/homebrew/include -L/opt/homebrew/lib -std=c++20 -larmadillo -fopenmp
