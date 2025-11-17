@@ -12,6 +12,7 @@ int main(int argc, char* argv[]) {
     double T = 2.4;
     int cycles = 1e5;
     int threads = 8;
+    int seed = 42;
 
     // Add command line argument parsing
     if (argc < 2){
@@ -36,9 +37,7 @@ int main(int argc, char* argv[]) {
         std::cout << "Lattice size set to " << L << "x" << L << "\n";
     }
 
-    std::random_device rd;
-    int rdnum = rd();
-    std::mt19937 rng(rdnum);
+    std::mt19937 rng(seed);
 
     if (prob == 4){
         Ising model(L, T);
@@ -136,14 +135,14 @@ int main(int argc, char* argv[]) {
         //plan: loop over different T values and do task 4 (without printing).
         //then simply test time by running with different thread counts
 
-        std::vector<double> temps = {1.0,2.0,3.0,4.0};
-        std::vector<int> nums_threads = {1, threads};
+        std::vector<double> temps = {1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0};
+        std::vector<int> nums_threads = {1, 2, 4, 8};
         for (int num_threads : nums_threads){
             auto start = std::chrono::high_resolution_clock::now();
             omp_set_num_threads(num_threads);
             #pragma omp parallel
             {
-                std::mt19937 local_rng(rdnum + omp_get_thread_num());
+                std::mt19937 local_rng(seed + omp_get_thread_num());
                 #pragma omp for
                 for(int i = 0; i < static_cast<int>(temps.size()); i++)
                 {
@@ -158,6 +157,9 @@ int main(int argc, char* argv[]) {
             num_threads = std::min(num_threads, static_cast<int>(temps.size()));
             std::cout << "Elapsed duration for " << num_threads << " threads: " << elapsed.count() << "s\n";
         }
+    }
+    if (prob == 8){
+        
     }
 }
 
