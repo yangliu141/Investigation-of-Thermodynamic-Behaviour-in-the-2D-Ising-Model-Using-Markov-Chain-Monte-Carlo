@@ -113,7 +113,25 @@ void Ising::run_MCMC(int n_cycles, std::mt19937 &rng, bool burnin) {
     int burn_num = std::min(n_cycles/5, 20000);
     double E = total_energy();
     double M = total_magnetization();
-    mean_eps = mean_eps_sq = mean_abs_m = mean_m_sq = 0.0;
+
+    // Initialize member variables to zero before accumulating
+    mean_eps = 0.0;
+    mean_eps_sq = 0.0;
+    mean_abs_m = 0.0;
+    mean_m_sq = 0.0;
+
+    double sum_eps = 0.0;
+    double sum_eps_sq = 0.0;
+    double sum_abs_m = 0.0;
+    double sum_m_sq = 0.0;
+    int samples = 0; // counts cycles after burn-in
+
+
+
+    std::ofstream csv("../Results/analytical_convergence.csv");
+    csv << "cycle,eps,heat,abs_m,sucept\n";
+
+
 
     for (int c = 0; c < n_cycles; ++c) {
         
@@ -152,30 +170,41 @@ void Ising::run_MCMC(int n_cycles, std::mt19937 &rng, bool burnin) {
         if ((burnin) && (c < burn_num)){
             continue;
         }
-        mean_eps += E/N;
-        mean_eps_sq += (E*E)/(N*N);
-        mean_abs_m += std::abs(M)/N;
-        mean_m_sq += (M*M)/(N*N);
-        energy_per_cycle.push_back(E / N); // energy per spin
 
-        // compute running average
-        double running_avg = std::accumulate(energy_per_cycle.begin(),
-                                     energy_per_cycle.end(), 0.0)
-                     / energy_per_cycle.size();
+        // instantaneous per-spin values
+        double eps  = E / N;
+        double abs_m = std::abs(M) / N;
+        double eps_sq = eps * eps;
+        double m_sq = (M * M) / (N * N);
 
-        energy_avg_per_cycle.push_back(running_avg);
+        // update sums
+        samples++;
+        sum_eps += eps;
+        sum_eps_sq += eps_sq;
+        sum_abs_m += abs_m;
+        sum_m_sq += m_sq;
+
+        // running averages
+        double running_mean_eps = sum_eps / samples;
+        double running_mean_eps_sq = sum_eps_sq / samples;
+        double running_mean_abs_m = sum_abs_m / samples;
+        double running_mean_m_sq = sum_m_sq / samples;
+
+        double cv  = Ising::specific_heat(running_mean_eps_sq, running_mean_eps);
+        double chi = Ising::susceptibility(running_mean_m_sq, running_mean_abs_m);
+
+        // Also export the mean values for later analysis (export to csv)
+        csv << c << ","
+            << running_mean_eps << ","
+            << cv << ","
+            << running_mean_abs_m << ","
+            << chi << "\n";
     }
-    // Final averaging
-    int numerator;
-    if (burnin){
-        numerator = n_cycles-burn_num;
-    }
-    else{
-        numerator = n_cycles;
-    }
-    mean_eps /= static_cast<double>(numerator);
-    mean_eps_sq /= static_cast<double>(numerator);
-    mean_abs_m /= static_cast<double>(numerator);
-    mean_m_sq /= static_cast<double>(numerator);
-    
+    csv.close();
+
+    // Assign the final running averages to the member variables
+    mean_eps = sum_eps / samples;
+    mean_eps_sq = sum_eps_sq / samples;
+    mean_abs_m = sum_abs_m / samples;
+    mean_m_sq = sum_m_sq / samples;
 }

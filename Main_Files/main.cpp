@@ -59,6 +59,14 @@ int main(int argc, char* argv[]) {
         std::cout << "⟨|m|⟩ = " << mean_abs_m << "\n";
         std::cout << "C_v/N = " << C_v << "\n";
         std::cout << "χ/N = " << chi << "\n";
+
+        std::cout << "Running Python script analytical_convergence.py...\n";
+        int ret = system("python plotting/analytical_convergence.py");
+        if (ret != 0) {
+            std::cerr << "Python script failed to run.\n";
+        } else {
+            std::cout << "Python script finished.\n";
+        }
     }
     if (prob == 5)
     {
@@ -131,6 +139,7 @@ int main(int argc, char* argv[]) {
             std::cout << "Temporary CSV file deleted.\n";
         }
     }
+    
     if (prob == 7){
         //plan: loop over different T values and do task 4 (without printing).
         //then simply test time by running with different thread counts
