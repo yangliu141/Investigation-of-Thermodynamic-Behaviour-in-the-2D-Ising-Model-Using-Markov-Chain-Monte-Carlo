@@ -123,6 +123,10 @@ void Ising::run_MCMC(int n_cycles, std::mt19937 &rng, bool burnin) {
             int barWidth = 50; // length of the bar in characters
             int pos = static_cast<int>(barWidth * progress / 100.0);
 
+            // Save current formatting state so we don't permanently change cout's precision/flags
+            std::ios_base::fmtflags oldFlags = std::cout.flags();
+            std::streamsize oldPrec = std::cout.precision();
+
             std::cout << "\r["; // carriage return overwrites line
             for (int i = 0; i < barWidth; ++i) {
                 if (i < pos) std::cout << "=";
@@ -130,7 +134,11 @@ void Ising::run_MCMC(int n_cycles, std::mt19937 &rng, bool burnin) {
                 else std::cout << " ";
             }
             std::cout << "] " << std::fixed << std::setprecision(1)
-                    << progress << " %" << std::flush;
+                      << progress << " %" << std::flush;
+
+            // Restore previous formatting state
+            std::cout.flags(oldFlags);
+            std::cout.precision(oldPrec);
         }
 
         // One MC cycle: N attempted spin flips
