@@ -9,7 +9,7 @@
 
 int main(int argc, char* argv[]) {
     int L = 20;
-    double T = 2.4;
+    double T = 1.0;
     int cycles = 1e5;
     int threads = 8;
     int seed = 42;
@@ -162,7 +162,7 @@ int main(int argc, char* argv[]) {
         //for lattice size L=40,60,80,100,
         //perform evolutions for 24 temperatures (parallelized over 8 threads by default)
         //calculate parameters and plot
-        std::vector<int> Ls = {40, 60, 80, 100};//,60,80,100};
+        std::vector<int> Ls = {40, 60, 80, 100};
         int temps = 24; //number of temperatures to test
         double bottom = 2.2; //bottom temperature
         double top = 2.35; //top temperature
@@ -185,7 +185,7 @@ int main(int argc, char* argv[]) {
                     double T = bottom + i*dt;
                     Ising model(L, T);
                     model.initialize(false);
-                    model.run_MCMC(cycles, local_rng);
+                    model.run_MCMC(cycles, local_rng, true);
 
                     double temp_mean_eps = model.mean_eps;
                     mean_eps[i] = (temp_mean_eps);

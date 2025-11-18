@@ -102,8 +102,8 @@ double Ising::specific_heat(double energy_sq_avg, double energy_avg) const {
     return (energy_sq_avg - energy_avg * energy_avg) * beta / T * static_cast<double>(N); // wrong formula? underestimateas by 1/Kb
 }
 
-double Ising::susceptibility(double mag_sq_avg, double mag_avg) const {
-    return (mag_sq_avg - mag_avg * mag_avg) * beta * static_cast<double>(N);
+double Ising::susceptibility(double mag_sq_avg, double abs_mag_avg) const {
+    return (mag_sq_avg - abs_mag_avg * abs_mag_avg) * beta * static_cast<double>(N);
 }
 
 // Run MCMC simulation for n_cycles, returning mean energy and mean abs magnetization
@@ -113,6 +113,7 @@ void Ising::run_MCMC(int n_cycles, std::mt19937 &rng, bool burnin) {
     int burn_num = std::min(n_cycles/5, 20000);
     double E = total_energy();
     double M = total_magnetization();
+    mean_eps = mean_eps_sq = mean_abs_m = mean_m_sq = 0.0;
 
     for (int c = 0; c < n_cycles; ++c) {
         
