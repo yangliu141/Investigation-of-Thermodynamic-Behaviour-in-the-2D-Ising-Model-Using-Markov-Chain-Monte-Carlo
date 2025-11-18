@@ -160,12 +160,12 @@ int main(int argc, char* argv[]) {
     }
     if (prob == 8){
         //for lattice size L=40,60,80,100,
-        //perform evolutions for 16 temperatures (parallelized over 8 threads by default)
+        //perform evolutions for 24 temperatures (parallelized over 8 threads by default)
         //calculate parameters and plot
         std::vector<int> Ls = {40, 60, 80, 100};//,60,80,100};
-        int temps = 16; //number of temperatures to test
-        double bottom = 2.1; //bottom temperature
-        double top = 2.4; //top temperature
+        int temps = 24; //number of temperatures to test
+        double bottom = 2.2; //bottom temperature
+        double top = 2.35; //top temperature
         double dt = (top-bottom)/(temps-1);
         std::vector<double> mean_eps(temps);
         std::vector<double> mean_abs_m(temps);

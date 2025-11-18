@@ -55,7 +55,7 @@ public:
     double susceptibility(double mag_sq_avg, double mag_avg) const;
 
     // Run MCMC simulation for n_cycles, returning mean energy and mean abs magnetization
-    void run_MCMC(int n_cycles, std::mt19937 &rng);
+    void run_MCMC(int n_cycles, std::mt19937 &rng, bool burnin = false);
 };
 
 

@@ -107,10 +107,10 @@ double Ising::susceptibility(double mag_sq_avg, double mag_avg) const {
 }
 
 // Run MCMC simulation for n_cycles, returning mean energy and mean abs magnetization
-void Ising::run_MCMC(int n_cycles, std::mt19937 &rng) {
+void Ising::run_MCMC(int n_cycles, std::mt19937 &rng, bool burnin) {
     // Here we update the mean_eps and mean_abs_m directly
     // Returns per-spin values
-
+    int burn_num = std::min(n_cycles/5, 20000);
     double E = total_energy();
     double M = total_magnetization();
 
@@ -140,6 +140,9 @@ void Ising::run_MCMC(int n_cycles, std::mt19937 &rng) {
 
         M = total_magnetization(); // Update total magnetization
         // Accumulate per-spin averages
+        if ((burnin) && (c < burn_num)){
+            continue;
+        }
         mean_eps += E/N;
         mean_eps_sq += (E*E)/(N*N);
         mean_abs_m += std::abs(M)/N;
@@ -154,9 +157,16 @@ void Ising::run_MCMC(int n_cycles, std::mt19937 &rng) {
         energy_avg_per_cycle.push_back(running_avg);
     }
     // Final averaging
-    mean_eps /= static_cast<double>(n_cycles);
-    mean_eps_sq /= static_cast<double>(n_cycles);
-    mean_abs_m /= static_cast<double>(n_cycles);
-    mean_m_sq /= static_cast<double>(n_cycles);
+    int numerator;
+    if (burnin){
+        numerator = n_cycles-burn_num;
+    }
+    else{
+        numerator = n_cycles;
+    }
+    mean_eps /= static_cast<double>(numerator);
+    mean_eps_sq /= static_cast<double>(numerator);
+    mean_abs_m /= static_cast<double>(numerator);
+    mean_m_sq /= static_cast<double>(numerator);
     
 }
