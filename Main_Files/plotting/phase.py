@@ -47,5 +47,6 @@ for L in sys.argv[1:]:
     ax1.legend(lines1 + lines2, labels1 + labels2, loc="best")
 
     plt.title(f"Parameters for different temperatures in an {L}" + r"$\times$" + f"{L} ising matrix")
+    plt.savefig(f"../Results/TCL{L}.pdf")
     plt.show()
     plt.close()
