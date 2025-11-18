@@ -16,22 +16,23 @@ int main(int argc, char* argv[]) {
 
     // Add command line argument parsing
     if (argc < 2){
-        std::cout << "Usage: './main.bin x opt:thr opt:T opt:Nc opt:L' where x is the problem, thr is the number of threads, T is temperature, Nc is number of cycles, and the lattice is LxL dimensions";
+        std::cout << "Usage: './main.bin x opt:Nc opt:T opt:thr opt:L' where x is the problem, thr is the number of threads, T is temperature, Nc is number of cycles, and the lattice is LxL dimensions";
         return 1;
     }
     int prob = std::stoi(argv[1]);
-    if (argc > 2){
-        int threads = std::stoi(argv[2]);
-        std::cout << "Number of threads set to " << threads << "\n";
+    if (argc > 2){ {
+        cycles = std::stoi(argv[2]);
+        std::cout << "Number of cycles set to " << cycles << "\n";
     }
     if (argc > 3) {
         T = std::stod(argv[3]);
         std::cout << "Temperature set to " << T << "\n";
     }
-    if (argc > 4) {
-        cycles = std::stoi(argv[4]);
-        std::cout << "Number of cycles set to " << cycles << "\n";
+    if (argc > 4){
+        int threads = std::stoi(argv[4]);
+        std::cout << "Number of threads set to " << threads << "\n";
     }
+
     if (argc > 5) {
         L = std::stoi(argv[5]);
         std::cout << "Lattice size set to " << L << "x" << L << "\n";
@@ -236,6 +237,7 @@ int main(int argc, char* argv[]) {
         }
         */
     }
+}
 }
 
 
