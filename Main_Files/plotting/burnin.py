@@ -23,16 +23,16 @@ def plot_energy(file, title, save = False):
     #Create plot
     plt.rcParams.update({
             "font.family": "serif",    # match LaTeX document
-            "font.size": 10,           # document font size
-            "axes.labelsize": 10,
-            "legend.fontsize": 10,
-            "xtick.labelsize": 10,
-            "ytick.labelsize": 10,
+            "font.size": 12,           # document font size
+            "axes.labelsize": 12,
+            "legend.fontsize": 12,
+            "xtick.labelsize": 12,
+            "ytick.labelsize": 12,
         })
 
     COLUMNWIDTH_PT = 246.0           # LaTeX \columnwidth
     INCHES_PER_PT = 1/72.27
-    FIG_WIDTH = COLUMNWIDTH_PT * INCHES_PER_PT
+    FIG_WIDTH = COLUMNWIDTH_PT * INCHES_PER_PT * 1.75
     FIG_HEIGHT = FIG_WIDTH * 1.0    # adjust aspect ratio
     STANDARD_LINEWIDTH = 1.5
 
@@ -47,15 +47,15 @@ def plot_energy(file, title, save = False):
     ax.plot(n_MC_cycles, mean_eps_T24_u, '-', linewidth=2.0, color='#e41a1c', label='$T=2.4$ $J/k_{B}$, unordered')
     ax.plot(n_MC_cycles, mean_eps_T24_o, '-', linewidth=2.0, color='#984ea3', label='$T=2.4$ $J/k_{B}$, ordered')
 
-    ax.xscale('log')
-    ax.xlabel("Monte Carlo cycles", fontsize=12)
-    ax.ylabel("Energy per spin ε", fontsize=12)
+    ax.set_xscale('log')
+    ax.set_xlabel("Monte Carlo cycles", fontsize=12)
+    ax.set_ylabel("Energy per spin ε", fontsize=12)
     if title:
-        ax.title(title)
+        ax.set_title(title)
     ax.legend()
     if save:
         base = os.path.splitext(os.path.basename(file))[0]
-        pdf_name = f"{base}.pdf"
+        pdf_name = f"../Results/{base}.pdf"
         plt.savefig(f"{pdf_name}")
     plt.show()
 
