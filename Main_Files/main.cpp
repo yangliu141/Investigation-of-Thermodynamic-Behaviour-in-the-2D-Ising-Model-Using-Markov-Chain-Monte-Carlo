@@ -16,11 +16,12 @@ int main(int argc, char* argv[]) {
 
     // Add command line argument parsing
     if (argc < 2){
-        std::cout << "Usage: './main.bin x opt:Nc opt:T opt:thr opt:L' where x is the problem, thr is the number of threads, T is temperature, Nc is number of cycles, and the lattice is LxL dimensions";
+        std::cout << "Usage: './main.bin x opt:Nc opt:T opt:thr opt:L' where x is the task, Nc is number of cycles, T is temperature, thr is the number of threads, and the lattice is LxL dimensions";
         return 1;
-    }
+    }   
     int prob = std::stoi(argv[1]);
-    if (argc > 2){ {
+
+    if (argc > 2){
         cycles = std::stoi(argv[2]);
         std::cout << "Number of cycles set to " << cycles << "\n";
     }
@@ -238,7 +239,7 @@ int main(int argc, char* argv[]) {
         */
     }
 }
-}
+
 
 
 
@@ -246,3 +247,7 @@ int main(int argc, char* argv[]) {
 // on mac, install GNU compiler and armadillo using brew. 
     //compile with with: g++-12 source/*.cpp -o main.bin -Iinclude main.cpp -I/opt/homebrew/include -L/opt/homebrew/lib -std=c++20 -larmadillo -fopenmp
 // run with:   ./main.bin x thr opt:T opt:Nc opt:L' where x is the problem, thr is the number of threads, T is temperature, Nc is number of cycles, and the lattice is LxL dimensions
+
+
+
+// Note WILLIAM (delete before submission): g++-12 -std=c++20 -I/opt/homebrew/include -L/opt/homebrew/lib source/*.cpp -o main.bin -Iinclude main.cpp -I/opt/homebrew/include -L/opt/homebrew/lib -std=c++20 -larmadillo -fopenmp
