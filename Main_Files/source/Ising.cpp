@@ -120,6 +120,10 @@ void Ising::run_MCMC(int n_cycles, std::mt19937 &rng, bool burnin) {
     mean_abs_m = 0.0;
     mean_m_sq = 0.0;
 
+    // Clear the energy vectors for problems 5 and 6
+    energy_per_cycle.clear();
+    energy_avg_per_cycle.clear();
+
     double sum_eps = 0.0;
     double sum_eps_sq = 0.0;
     double sum_abs_m = 0.0;
@@ -186,6 +190,10 @@ void Ising::run_MCMC(int n_cycles, std::mt19937 &rng, bool burnin) {
 
         // running averages
         double running_mean_eps = sum_eps / samples;
+        
+        // Store energy per cycle for problems 5 and 6
+        energy_per_cycle.push_back(eps);          // instantaneous energy
+        energy_avg_per_cycle.push_back(running_mean_eps);  // running average
         double running_mean_eps_sq = sum_eps_sq / samples;
         double running_mean_abs_m = sum_abs_m / samples;
         double running_mean_m_sq = sum_m_sq / samples;

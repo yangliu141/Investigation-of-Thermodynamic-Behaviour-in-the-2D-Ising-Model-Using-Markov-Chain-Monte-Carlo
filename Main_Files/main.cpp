@@ -62,7 +62,7 @@ int main(int argc, char* argv[]) {
         std::cout << "C_v/N = " << C_v << "\n";
         std::cout << "χ/N = " << chi << "\n";
 
-        std::cout << "Running Python script analytical_convergence.py...\n";
+        std::cout << "\nRunning Python script analytical_convergence.py...\n";
         int ret = system("python plotting/analytical_convergence.py");
         if (ret != 0) {
             std::cerr << "Python script failed to run.\n";
@@ -86,15 +86,16 @@ int main(int argc, char* argv[]) {
         
         std::ofstream outfile("../Results/cycles_vs_energy.txt");
         outfile << "# cycles  eps_T10_u  mean_eps_T10_u  eps_T10_o  mean_eps_T10_o  eps_T24_u  mean_eps_T24_u  eps_T24_o   mean_eps_T24_o\n";
-        for (size_t i = 0; i < cycles; ++i) {
+        size_t N = t1rand.first.size(); 
+        for (size_t i = 0; i < N; ++i) {
             outfile << i << " "
-                    << t1rand.first[i] << " " << t1rand.second[i] << " "
-                    << t1ord.first[i]  << " " << t1ord.second[i]  << " "
-                    << t2rand.first[i] << " " << t2rand.second[i] << " "
-                    << t2ord.first[i]  << " " << t2ord.second[i]  << "\n";
+            << t1rand.first[i] << " " << t1rand.second[i] << " "
+            << t1ord.first[i]  << " " << t1ord.second[i]  << " "
+            << t2rand.first[i] << " " << t2rand.second[i] << " "
+            << t2ord.first[i]  << " " << t2ord.second[i]  << "\n";
         }
         outfile.close();
-        std::cout << "Running Python script burnin.py...\n";
+        std::cout << "\nRunning Python script burnin.py...\n";
         int ret = system("python ./plotting/burnin.py");
         if (ret != 0) {
             std::cerr << "Python script failed to run.\n";
@@ -110,36 +111,39 @@ int main(int argc, char* argv[]) {
         }
     }
     if (prob == 6){
-        Ising model(L, T);
-        model.initialize(false); // true: ordered initial state
-        model.run_MCMC(cycles, rng);
+        for (double T : {1.0, 2.4}) {
+            Ising model(L, T);
+            model.initialize(false); // true: ordered initial state
+            model.run_MCMC(cycles, rng);
 
-        // Run the Python script to plot the results
-        std::vector<double> epsilon_per_cycle = model.energy_per_cycle;
+            // Run the Python script to plot the results
+            std::vector<double> epsilon_per_cycle = model.energy_per_cycle;
 
+            
+            // Save energy_per_cycle to a CSV file for Python plotting
+            std::ostringstream ss;
+            ss << std::fixed << std::setprecision(2) << T;
+            std::string temp_str = ss.str();
+
+            arma::vec energy_vec(epsilon_per_cycle);
+            energy_vec.save("../Results/epsilon_vals_" + temp_str + ".csv", arma::csv_ascii);
+
+            std::cout << "\nRunning Python script histogram.py...\n";
+            int ret = system(("python ./plotting/histogram.py " + temp_str + " " + std::to_string(cycles)).c_str());
+            if (ret != 0) {
+                std::cerr << "Python script failed to run.\n";
+            } else {
+                std::cout << "Python script finished.\n";
+            }
+
+            int ret2 = system(("rm ../Results/epsilon_vals_" + temp_str + ".csv").c_str());
+            if (ret2 != 0) {
+                std::cerr << "Failed to delete temporary CSV file.\n";
+            } else {
+                std::cout << "Temporary CSV file deleted.\n";
+            }
+        }
         
-        // Save energy_per_cycle to a CSV file for Python plotting
-        std::ostringstream ss;
-        ss << std::fixed << std::setprecision(2) << T;
-        std::string temp_str = ss.str();
-
-        arma::vec energy_vec(epsilon_per_cycle);
-        energy_vec.save("../Results/epsilon_vals_" + temp_str + ".csv", arma::csv_ascii);
-
-        std::cout << "Running Python script histogram.py...\n";
-        int ret = system(("python ./plotting/histogram.py " + temp_str + " " + std::to_string(cycles)).c_str());
-        if (ret != 0) {
-            std::cerr << "Python script failed to run.\n";
-        } else {
-            std::cout << "Python script finished.\n";
-        }
-
-        int ret2 = system(("rm ../Results/epsilon_vals_" + temp_str + ".csv").c_str());
-        if (ret2 != 0) {
-            std::cerr << "Failed to delete temporary CSV file.\n";
-        } else {
-            std::cout << "Temporary CSV file deleted.\n";
-        }
     }
     
     if (prob == 7){
@@ -220,7 +224,7 @@ int main(int argc, char* argv[]) {
             ss += std::to_string(L) + " ";
         }
         ss.pop_back();
-        std::cout << "Running Python script phase.py...\n";
+        std::cout << "\nRunning Python script phase.py...\n";
         int ret = system(("python ./plotting/phase.py " + ss).c_str());
         if (ret != 0) {
             std::cerr << "Python script failed to run.\n";
