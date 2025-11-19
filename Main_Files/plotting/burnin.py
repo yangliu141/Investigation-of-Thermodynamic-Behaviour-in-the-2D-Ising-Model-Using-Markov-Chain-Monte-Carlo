@@ -1,17 +1,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 import os
-import matplotlib as mpl
 
-mpl.rcParams.update({
-    "text.usetex": True,              # use LaTeX for all text
-    "font.family": "serif",           # default LaTeX serif font
-    "font.size": 12,                  # match Overleaf article font
-    "axes.labelsize": 12,
-    "legend.fontsize": 11,
-    "xtick.labelsize": 10,
-    "ytick.labelsize": 10,
-})
 
 def plot_energy(file, title, save = False):
     """
@@ -30,21 +20,39 @@ def plot_energy(file, title, save = False):
     eps_T24_u,mean_eps_T24_u = data[:,5], data[:,6]
     eps_T24_o,mean_eps_T24_o = data[:,7], data[:,8]
 
-    plt.plot(n_MC_cycles, eps_T10_u, '-', color='#377eb8', alpha=0.4, linewidth=1.0)
-    plt.plot(n_MC_cycles, eps_T10_o, '-', color='#4daf4a', alpha=0.4, linewidth=1.0)
-    plt.plot(n_MC_cycles, eps_T24_u, '-', color='#e41a1c', alpha=0.4, linewidth=1.0)
-    plt.plot(n_MC_cycles, eps_T24_o, '-', color='#984ea3', alpha=0.4, linewidth=1.0)
-    plt.plot(n_MC_cycles, mean_eps_T10_u, '-', linewidth=2.0, color='#377eb8', label='$T=1.0$ $J/k_{B}$, unordered')
-    plt.plot(n_MC_cycles, mean_eps_T10_o, '-', linewidth=2.0, color='#4daf4a', label='$T=1.0$ $J/k_{B}$, ordered')
-    plt.plot(n_MC_cycles, mean_eps_T24_u, '-', linewidth=2.0, color='#e41a1c', label='$T=2.4$ $J/k_{B}$, unordered')
-    plt.plot(n_MC_cycles, mean_eps_T24_o, '-', linewidth=2.0, color='#984ea3', label='$T=2.4$ $J/k_{B}$, ordered')
+    #Create plot
+    plt.rcParams.update({
+            "font.family": "serif",    # match LaTeX document
+            "font.size": 10,           # document font size
+            "axes.labelsize": 10,
+            "legend.fontsize": 10,
+            "xtick.labelsize": 10,
+            "ytick.labelsize": 10,
+        })
 
-    plt.xscale('log')
-    plt.xlabel("Monte Carlo cycles", fontsize=12)
-    plt.ylabel("Energy per spin", fontsize=12)
+    COLUMNWIDTH_PT = 246.0           # LaTeX \columnwidth
+    INCHES_PER_PT = 1/72.27
+    FIG_WIDTH = COLUMNWIDTH_PT * INCHES_PER_PT
+    FIG_HEIGHT = FIG_WIDTH * 1.0    # adjust aspect ratio
+    STANDARD_LINEWIDTH = 1.5
+
+    fig, ax = plt.subplots(figsize=(FIG_WIDTH, FIG_HEIGHT))
+
+    ax.plot(n_MC_cycles, eps_T10_u, '-', color='#377eb8', alpha=0.4, linewidth=1.0)
+    ax.plot(n_MC_cycles, eps_T10_o, '-', color='#4daf4a', alpha=0.4, linewidth=1.0)
+    ax.plot(n_MC_cycles, eps_T24_u, '-', color='#e41a1c', alpha=0.4, linewidth=1.0)
+    ax.plot(n_MC_cycles, eps_T24_o, '-', color='#984ea3', alpha=0.4, linewidth=1.0)
+    ax.plot(n_MC_cycles, mean_eps_T10_u, '-', linewidth=2.0, color='#377eb8', label='$T=1.0$ $J/k_{B}$, unordered')
+    ax.plot(n_MC_cycles, mean_eps_T10_o, '-', linewidth=2.0, color='#4daf4a', label='$T=1.0$ $J/k_{B}$, ordered')
+    ax.plot(n_MC_cycles, mean_eps_T24_u, '-', linewidth=2.0, color='#e41a1c', label='$T=2.4$ $J/k_{B}$, unordered')
+    ax.plot(n_MC_cycles, mean_eps_T24_o, '-', linewidth=2.0, color='#984ea3', label='$T=2.4$ $J/k_{B}$, ordered')
+
+    ax.xscale('log')
+    ax.xlabel("Monte Carlo cycles", fontsize=12)
+    ax.ylabel("Energy per spin ε", fontsize=12)
     if title:
-        plt.title(title)
-    plt.legend()
+        ax.title(title)
+    ax.legend()
     if save:
         base = os.path.splitext(os.path.basename(file))[0]
         pdf_name = f"{base}.pdf"
@@ -52,4 +60,4 @@ def plot_energy(file, title, save = False):
     plt.show()
 
 
-plot_energy("../cycles_vs_energy.txt","Test",True)
+plot_energy("../cycles_vs_energy.txt",None,True)
