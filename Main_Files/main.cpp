@@ -246,3 +246,7 @@ int main(int argc, char* argv[]) {
 // on mac, install GNU compiler and armadillo using brew. 
     //compile with with: g++-12 source/*.cpp -o main.bin -Iinclude main.cpp -I/opt/homebrew/include -L/opt/homebrew/lib -std=c++20 -larmadillo -fopenmp
 // run with:   ./main.bin x thr opt:T opt:Nc opt:L' where x is the problem, thr is the number of threads, T is temperature, Nc is number of cycles, and the lattice is LxL dimensions
+
+
+
+// Note WILLIAM (delete before submission): g++-12 -std=c++20 -I/opt/homebrew/include -L/opt/homebrew/lib source/*.cpp -o main.bin -Iinclude main.cpp -I/opt/homebrew/include -L/opt/homebrew/lib -std=c++20 -larmadillo -fopenmp
