@@ -3,11 +3,11 @@
 
 ## Description (FROM PREVIOUS PROJECT)
 
-This project simulates the dynamics of singly-charged calcium ions $(Ca^+)$ in a Penning trap. We investigate how particles move inside the trap under different conditions, comparing cases with and without Coulomb interactions.
+This project explores the 2D Ising model using Markov Chain Monte Carlo simulations with the Metropolis algorithm. We first validate our implementation on $2 \times 2$ lattice. Then we approximate the probability distribution for a lattice of size L = 20, investigate phase transitions for different lattices and burn-in behaviour.
 
-The simulations produce a variety of plots, including motion in the xy-plane, z-direction, and phase space. We also study the effect of applying a time-dependent potential with varying frequencies and amplitudes. 
+The simulations produce a variety of plots, including a comparison between computed and analytical values,  energy per spin against Monte Carlo cycles, histograms of energy per spin and different thermodynamical observables against temperatures for different lattice sizes. 
 
-Our results show that a single-particle motion in a Penning trap is harmonic, while Coulomb interactions make the dynamics more complex. Furthermore, depending on the driving frequency of the applied oscillating potential, resonances can occur that are efficient at ejecting particles from the trap.
+Our results show that the implementation accurately reproduces analytical results for small systems, captures the expected phase transition near the critical temperature, and converges to equilibrium after roughly $10^4$ MCMC cycles. We also find good agreement with the exact critical temperature $T_\text{C} \approx 2.269\text{J}/k_B$, and observe a parallelisation speedup of nearly 5× using 8 OpenMP threads.
 
 Here you will find instructions on how to clone, install and run neccessary files, a structured overview of the folders and files used, as well as in-depth descriptions on some of the specific elements. 
 
@@ -60,30 +60,29 @@ Before installation, make sure you have:
 
 ## Folder Structure (FROM PREVIOUS PROJECT)
 
-### `Main_Functions/`
-- **Purpose:** Contains all `main()` functions used to run the project.
-- **You can add:** New `.cpp` files with `main()` functions in order to run different experiemnts.
-- **Avoid:** Removing files from this folder, as they are necessary for generating results.
+### `Main_Files/`
+- **Purpose:** Contains folders /include, /plotting and /source, in addition to a main.cpp file which is used to run all experiments.
+- **You can add:** 
+- **Avoid:** Removing the main.cpp from this folder and the three folders, as they are necessary for generating results.
 
 ---
 
-### `Classes/`
-- **Purpose:** Contains all `.cpp` and `.h` files with the classes needed for simulations and running of the projects. 
-- **You can add:** New `.cpp` files with new classes.
-- **Avoid:** Removing files from this folder, as they are necessary for generating results.
+### `Main_Files/include`
+- **Purpose:** Contains header files (`Ising.h` and `functions.h`) used by the simulation 
+- **You can add:** New `.h` files for new classes and extended functionality.
+- **Avoid:** Removing files from this folder, as they are necessary for running the other files.
 
 ---
 
-### `Plotting/`
-- **Purpose:** Contains all `.py` files that are used for plotting results generated from `Main_Functions/`.
+### `Main_Files/Plotting/`
+- **Purpose:** Contains all `.py` files that are used for plotting results in the file `main.cpp`.
 - **You can add:** New `.py` with new plotting functions to create other plots.
 - **Avoid:** Deleting files without knowing you no longer need the plots they generate.
 ---
-
-### `Results/`
-- **Purpose:** Folder including all results generated from `.cpp` files in `Main_Functions/`.
-- **You can add:** New results from other experiments.
-- **Avoid:** Deleting or renaming existing files without updating references in other files (especially files in `Plotting/`).
+### `Main_Files/Source/`
+- **Purpose:** Folder including the main source files, `Ising.cpp`, implementing all  methods for the Ising model and `functions.cpp` containing supporting function imp implementations.
+- **You can add:** New methods in `Ising.cpp` or additional helper functions in `functions.cpp`.
+- **Avoid:** Deleting any files as they are essential for generating results.
 ---
 
 ### `README.md`
