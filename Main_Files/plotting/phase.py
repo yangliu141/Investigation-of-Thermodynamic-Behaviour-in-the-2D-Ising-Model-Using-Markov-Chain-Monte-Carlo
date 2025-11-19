@@ -36,7 +36,7 @@ def plot_TCL(L):
     COLUMNWIDTH_PT = 246.0
     INCHES_PER_PT = 1 / 72.27
     FIG_WIDTH = COLUMNWIDTH_PT * INCHES_PER_PT * 1.75  # wider figure
-    FIG_HEIGHT = FIG_WIDTH * 0.7
+    FIG_HEIGHT = FIG_WIDTH * 0.8
 
     fig, ax1 = plt.subplots(figsize=(FIG_WIDTH, FIG_HEIGHT))
 
