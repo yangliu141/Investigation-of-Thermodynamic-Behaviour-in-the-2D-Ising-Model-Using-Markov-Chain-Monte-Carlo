@@ -19,7 +19,7 @@ int main(int argc, char* argv[]) {
         std::cout << "Usage: './main.bin x opt:Nc opt:T opt:thr opt:L' where x is the task, Nc is number of cycles, T is temperature, thr is the number of threads, and the lattice is LxL dimensions";
         return 1;
     }   
-    int prob = std::stoi(argv[1]);
+    int task = std::stoi(argv[1]);
 
     if (argc > 2){
         cycles = std::stoi(argv[2]);
@@ -41,12 +41,12 @@ int main(int argc, char* argv[]) {
 
     std::mt19937 rng(seed);
 
-    if (prob == 4){
+    if (task == 4){
         Ising model(L, T);
         model.initialize(false); // true: ordered initial state
         model.run_MCMC(cycles, rng);
 
-        // Update the results thing
+        // Extract results
         double mean_eps = model.mean_eps;
         double mean_eps_sq = model.mean_eps_sq;
         double mean_abs_m = model.mean_abs_m;
@@ -62,6 +62,7 @@ int main(int argc, char* argv[]) {
         std::cout << "C_v/N = " << C_v << "\n";
         std::cout << "χ/N = " << chi << "\n";
 
+        // Ryn Python script to plot convergence against analytical results
         std::cout << "\nRunning Python script analytical_convergence.py...\n";
         int ret = system("python plotting/analytical_convergence.py");
         if (ret != 0) {
@@ -70,7 +71,7 @@ int main(int argc, char* argv[]) {
             std::cout << "Python script finished.\n";
         }
     }
-    if (prob == 5)
+    if (task == 5)
     {
         //Lattice size and temperature
         int L = 20;
@@ -113,7 +114,7 @@ int main(int argc, char* argv[]) {
             std::cout << "Temporary file deleted.\n";
         }
     }
-    if (prob == 6){
+    if (task == 6){
         for (double T : {1.0, 2.4}) {
             Ising model(L, T);
             model.initialize(false); // true: ordered initial state
@@ -149,7 +150,7 @@ int main(int argc, char* argv[]) {
         
     }
     
-    if (prob == 7){
+    if (task == 7){
         //plan: loop over different T values and do task 4 (without printing).
         //then simply test time by running with different thread counts
 
@@ -176,7 +177,7 @@ int main(int argc, char* argv[]) {
             std::cout << "Elapsed duration for " << num_threads << " threads: " << elapsed.count() << "s\n";
         }
     }
-    if (prob == 8){
+    if (task == 8){
         //for lattice size L=40,60,80,100,
         //perform evolutions for 24 temperatures (parallelized over 8 threads by default)
         //calculate parameters and plot
@@ -253,8 +254,4 @@ int main(int argc, char* argv[]) {
 
 // on mac, install GNU compiler and armadillo using brew. 
     //compile with with: g++-12 source/*.cpp -o main.bin -Iinclude main.cpp -I/opt/homebrew/include -L/opt/homebrew/lib -std=c++20 -larmadillo -fopenmp
-// run with:   ./main.bin x thr opt:T opt:Nc opt:L' where x is the problem, thr is the number of threads, T is temperature, Nc is number of cycles, and the lattice is LxL dimensions
-
-
-
-// Note WILLIAM (delete before submission): g++-12 -std=c++20 -I/opt/homebrew/include -L/opt/homebrew/lib source/*.cpp -o main.bin -Iinclude main.cpp -I/opt/homebrew/include -L/opt/homebrew/lib -std=c++20 -larmadillo -fopenmp
+// run with:   ./main.bin x thr opt:T opt:Nc opt:L' where x is the task, thr is the number of threads, T is temperature, Nc is number of cycles, and the lattice is LxL dimensions

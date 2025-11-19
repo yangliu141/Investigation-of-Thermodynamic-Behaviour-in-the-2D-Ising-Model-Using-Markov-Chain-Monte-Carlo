@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 import sys
 import os
 
-# Get command line arguments
+# Get command line arguments legend data
 try:
     temperature = sys.argv[1]
 except IndexError:
@@ -31,10 +31,10 @@ plt.rcParams.update({
     "ytick.labelsize": 14,
 })
 
-COLUMNWIDTH_PT = 246.0           # LaTeX \columnwidth
+COLUMNWIDTH_PT = 246.0 # LaTeX \columnwidth
 INCHES_PER_PT = 1/72.27
 FIG_WIDTH = COLUMNWIDTH_PT * INCHES_PER_PT * 1.75
-FIG_HEIGHT = FIG_WIDTH * 1.0      # adjust aspect ratio
+FIG_HEIGHT = FIG_WIDTH * 1.0 # adjust aspect ratio
 
 fig, ax = plt.subplots(figsize=(FIG_WIDTH, FIG_HEIGHT))
 
@@ -45,9 +45,6 @@ ax.hist(data, bins='auto', density=True, alpha=0.7, color='#377eb8', edgecolor='
 ax.set_xlabel("Energy per Spin ε")
 ax.set_ylabel("Probability Density")
 ax.set_title(f"Histogram of Energy per Spin at T={temperature}")
-
-# Grid
-
 
 # Text box with temperature and cycles
 text = f"T = {temperature}\nCycles = {cycles}"

@@ -10,7 +10,7 @@ public:
     static constexpr double k_b = 1.0; // Boltzmann Constant
 
     // Variables
-    int L; // Lattice length (number of sites per side)
+    int L; // Lattice length
     int N; // Number of spins (L*L)
     double T; // Temperature
     double beta; // Inverse Temperature
@@ -54,7 +54,7 @@ public:
     double specific_heat(double energy_sq_avg, double energy_avg) const;
     double susceptibility(double mag_sq_avg, double abs_mag_avg) const;
 
-    // Run MCMC simulation for n_cycles, returning mean energy and mean abs magnetization
+    // Run MCMC simulation for n_cycles
     void run_MCMC(int n_cycles, std::mt19937 &rng, bool burnin = false);
 };
 

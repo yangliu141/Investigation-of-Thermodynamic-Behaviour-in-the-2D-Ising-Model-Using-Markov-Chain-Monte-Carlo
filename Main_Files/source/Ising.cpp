@@ -99,17 +99,16 @@ double Ising::magnetization_per_spin() const {
 
 // Compute the specific heat and susceptibility per spin  
 double Ising::specific_heat(double energy_sq_avg, double energy_avg) const {
-    return (energy_sq_avg - energy_avg * energy_avg) * beta / T * static_cast<double>(N); // wrong formula? underestimateas by 1/Kb
+    return (energy_sq_avg - energy_avg * energy_avg) * beta / T * static_cast<double>(N);
 }
 
 double Ising::susceptibility(double mag_sq_avg, double abs_mag_avg) const {
     return (mag_sq_avg - abs_mag_avg * abs_mag_avg) * beta * static_cast<double>(N);
 }
 
-// Run MCMC simulation for n_cycles, returning mean energy and mean abs magnetization
+// Run MCMC simulation for n_cycles
 void Ising::run_MCMC(int n_cycles, std::mt19937 &rng, bool burnin) {
-    // Here we update the mean_eps and mean_abs_m directly
-    // Returns per-spin values
+
     int burn_num = std::min(n_cycles/5, 20000);
     double E = total_energy();
     double M = total_magnetization();
@@ -120,7 +119,7 @@ void Ising::run_MCMC(int n_cycles, std::mt19937 &rng, bool burnin) {
     mean_abs_m = 0.0;
     mean_m_sq = 0.0;
 
-    // Clear the energy vectors for problems 5 and 6
+    // Clear the energy vectors for tasks 5 and 6
     energy_per_cycle.clear();
     energy_avg_per_cycle.clear();
 
@@ -131,21 +130,19 @@ void Ising::run_MCMC(int n_cycles, std::mt19937 &rng, bool burnin) {
     int samples = 0; // counts cycles after burn-in
 
 
-
+    // Output file for analytical convergence
     std::ofstream csv("../Results/analytical_convergence.csv");
     csv << "cycle,eps,heat,abs_m,sucept\n";
 
-
-
     for (int c = 0; c < n_cycles; ++c) {
         
-        /// Progress bar every 1% (or adjust frequency)
+        /// Progress bar every 1%
         if (c % (n_cycles / 100) == 0) {
             double progress = 100.0 * c / n_cycles;
             int barWidth = 50; // length of the bar in characters
             int pos = static_cast<int>(barWidth * progress / 100.0);
 
-            // Save current formatting state so we don't permanently change cout's precision/flags
+            // Save current formatting state
             std::ios_base::fmtflags oldFlags = std::cout.flags();
             std::streamsize oldPrec = std::cout.precision();
 
@@ -170,7 +167,6 @@ void Ising::run_MCMC(int n_cycles, std::mt19937 &rng, bool burnin) {
         }
 
         M = total_magnetization(); // Update total magnetization
-        // Accumulate per-spin averages
         if ((burnin) && (c < burn_num)){
             continue;
         }
@@ -191,8 +187,8 @@ void Ising::run_MCMC(int n_cycles, std::mt19937 &rng, bool burnin) {
         // running averages
         double running_mean_eps = sum_eps / samples;
         
-        // Store energy per cycle for problems 5 and 6
-        energy_per_cycle.push_back(eps);          // instantaneous energy
+        // Store energy per cycle for tasks 5 and 6
+        energy_per_cycle.push_back(eps); // instantaneous energy
         energy_avg_per_cycle.push_back(running_mean_eps);  // running average
         double running_mean_eps_sq = sum_eps_sq / samples;
         double running_mean_abs_m = sum_abs_m / samples;

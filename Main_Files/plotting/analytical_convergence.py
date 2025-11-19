@@ -1,7 +1,6 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
-import os
 
 # Read the CSV
 df = pd.read_csv("../Results/analytical_convergence.csv")
@@ -31,7 +30,7 @@ plt.rcParams.update({
 # Figure size
 COLUMNWIDTH_PT = 246.0  # LaTeX \columnwidth
 INCHES_PER_PT = 1 / 72.27
-FIG_WIDTH = COLUMNWIDTH_PT * INCHES_PER_PT * 1.75  # wider figure
+FIG_WIDTH = COLUMNWIDTH_PT * INCHES_PER_PT * 1.75
 FIG_HEIGHT = FIG_WIDTH * 0.7  # adjust aspect ratio
 
 fig, ax = plt.subplots(figsize=(FIG_WIDTH, FIG_HEIGHT))
@@ -45,7 +44,7 @@ ax.plot(df["cycle"], df["diff_sucept"], label="Susceptibility difference", linew
 # Zero line
 ax.axhline(0, color="black", linewidth=0.8, linestyle="--")
 
-# Labels, scales, grid
+# Labels, scales
 ax.set_xlabel("Cycle")
 ax.set_ylabel("Difference from analytical")
 ax.set_yscale("log")
