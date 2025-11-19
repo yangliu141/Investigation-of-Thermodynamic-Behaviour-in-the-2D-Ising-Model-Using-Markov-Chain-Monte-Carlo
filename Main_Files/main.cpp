@@ -72,18 +72,19 @@ int main(int argc, char* argv[]) {
     }
     if (prob == 5)
     {
+        //Lattice size and temperature
         int L = 20;
         double T1 = 1.0;
         double T2 = 2.4;
         int cycles = 100000;
-        arma::mat ord_state = arma::ones<arma::mat>(L, L);
-        arma::mat rand_state =  2 * arma::randi<arma::mat>(L, L, arma::distr_param(0, 1)) - 1;
+        
+        //Run MCMC simulations for each temperature and initialisation choice
         std::pair<std::vector<double>, std::vector<double>> t1rand = create_data(L,T1, cycles,false);
         std::pair<std::vector<double>, std::vector<double>> t1ord = create_data(L,T1, cycles,true);
         std::pair<std::vector<double>, std::vector<double>> t2rand = create_data(L,T2, cycles,false);
         std::pair<std::vector<double>, std::vector<double>> t2ord = create_data(L,T2, cycles,true);
     
-        
+        //Write out results to file
         std::ofstream outfile("../Results/cycles_vs_energy.txt");
         outfile << "# cycles  eps_T10_u  mean_eps_T10_u  eps_T10_o  mean_eps_T10_o  eps_T24_u  mean_eps_T24_u  eps_T24_o   mean_eps_T24_o\n";
         size_t N = t1rand.first.size(); 
@@ -95,6 +96,8 @@ int main(int argc, char* argv[]) {
             << t2ord.first[i]  << " " << t2ord.second[i]  << "\n";
         }
         outfile.close();
+
+        //Run pythong file for plotting
         std::cout << "\nRunning Python script burnin.py...\n";
         int ret = system("python ./plotting/burnin.py");
         if (ret != 0) {
@@ -102,7 +105,7 @@ int main(int argc, char* argv[]) {
         } else {
             std::cout << "Python script finished.\n";
         }
-
+        //Delete temp file
         int ret2 = system("rm ../Results/cycles_vs_energy.txt");
         if (ret2 != 0) {
             std::cerr << "Failed to delete temporary file.\n";
