@@ -3,11 +3,11 @@
 
 ## Description (FROM PREVIOUS PROJECT)
 
-This project simulates the dynamics of singly-charged calcium ions $(Ca^+)$ in a Penning trap. We investigate how particles move inside the trap under different conditions, comparing cases with and without Coulomb interactions.
+This project explores the 2D Ising model using Markov Chain Monte Carlo simulations with the Metropolis algorithm. We first validate our implementation on $2 \times 2$ lattice. Then we approximate the probability distribution for a lattice of size L = 20, investigate phase transitions for different lattices and burn-in behaviour.
 
-The simulations produce a variety of plots, including motion in the xy-plane, z-direction, and phase space. We also study the effect of applying a time-dependent potential with varying frequencies and amplitudes. 
+The simulations produce a variety of plots, including a comparison between computed and analytical values,  energy per spin against Monte Carlo cycles, histograms of energy per spin and different thermodynamical observables against temperatures for different lattice sizes. 
 
-Our results show that a single-particle motion in a Penning trap is harmonic, while Coulomb interactions make the dynamics more complex. Furthermore, depending on the driving frequency of the applied oscillating potential, resonances can occur that are efficient at ejecting particles from the trap.
+Our results show that the implementation accurately reproduces analytical results for small systems, captures the expected phase transition near the critical temperature, and converges to equilibrium after roughly $10^4$ MCMC cycles. We also find good agreement with the exact critical temperature $T_\text{C} \approx 2.269\text{J}/k_B$, and observe a parallelisation speedup of nearly 5× using 8 OpenMP threads.
 
 Here you will find instructions on how to clone, install and run neccessary files, a structured overview of the folders and files used, as well as in-depth descriptions on some of the specific elements. 
 
