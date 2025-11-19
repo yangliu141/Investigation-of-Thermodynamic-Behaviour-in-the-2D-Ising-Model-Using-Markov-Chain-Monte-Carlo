@@ -60,30 +60,29 @@ Before installation, make sure you have:
 
 ## Folder Structure (FROM PREVIOUS PROJECT)
 
-### `Main_Functions/`
-- **Purpose:** Contains all `main()` functions used to run the project.
-- **You can add:** New `.cpp` files with `main()` functions in order to run different experiemnts.
-- **Avoid:** Removing files from this folder, as they are necessary for generating results.
+### `Main_Files/`
+- **Purpose:** Contains folders /include, /plotting and /source, in addition to a main.cpp file which is used to run all experiments.
+- **You can add:** 
+- **Avoid:** Removing the main.cpp from this folder and the three folders, as they are necessary for generating results.
 
 ---
 
-### `Classes/`
-- **Purpose:** Contains all `.cpp` and `.h` files with the classes needed for simulations and running of the projects. 
-- **You can add:** New `.cpp` files with new classes.
-- **Avoid:** Removing files from this folder, as they are necessary for generating results.
+### `Main_Files/include`
+- **Purpose:** Contains header files (`Ising.h` and `functions.h`) used by the simulation 
+- **You can add:** New `.h` files for new classes and extended functionality.
+- **Avoid:** Removing files from this folder, as they are necessary for running the other files.
 
 ---
 
-### `Plotting/`
-- **Purpose:** Contains all `.py` files that are used for plotting results generated from `Main_Functions/`.
+### `Main_Files/Plotting/`
+- **Purpose:** Contains all `.py` files that are used for plotting results in the file `main.cpp`.
 - **You can add:** New `.py` with new plotting functions to create other plots.
 - **Avoid:** Deleting files without knowing you no longer need the plots they generate.
 ---
-
-### `Results/`
-- **Purpose:** Folder including all results generated from `.cpp` files in `Main_Functions/`.
-- **You can add:** New results from other experiments.
-- **Avoid:** Deleting or renaming existing files without updating references in other files (especially files in `Plotting/`).
+### `Main_Files/Source/`
+- **Purpose:** Folder including the main source files, `Ising.cpp`, implementing all  methods for the Ising model and `functions.cpp` containing supporting function imp implementations.
+- **You can add:** New methods in `Ising.cpp` or additional helper functions in `functions.cpp`.
+- **Avoid:** Deleting any files as they are essential for generating results.
 ---
 
 ### `README.md`
