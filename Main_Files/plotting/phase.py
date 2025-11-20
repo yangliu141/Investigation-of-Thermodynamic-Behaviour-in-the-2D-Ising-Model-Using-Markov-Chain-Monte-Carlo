@@ -44,18 +44,18 @@ def plot_TCL(L):
     ax1.plot(Ts, mean_eps, color='#377eb8', linewidth=1.8, label=r"$\langle \epsilon \rangle$")
     ax1.plot(Ts, mean_abs_m, color='#4daf4a', linewidth=1.8, label=r"$\langle |m| \rangle$")
     ax1.plot(Ts, C_v, color='#e41a1c', linewidth=1.8, label=r"$C_V/N$")
-    ax1.set_xlabel("Temperature [$J/k_B$]")
-    ax1.set_ylabel("Energy, Magnetization, Heat capacity")
+    ax1.set_xlabel("Temperature ($J/k_B$)")
+    ax1.set_ylabel("Energy ($J$), Magnetization, Heat capacity ($K_B$)")
 
     # Twin y-axis for susceptibility
     ax2 = ax1.twinx()
     ax2.plot(Ts, chi, color='#984ea3', linewidth=1.8, label=r"$\chi/N$")
-    ax2.set_ylabel("Susceptibility [$\chi/N$]")
+    ax2.set_ylabel("Susceptibility ($1/J$)")
 
     # Combined legend
     lines1, labels1 = ax1.get_legend_handles_labels()
     lines2, labels2 = ax2.get_legend_handles_labels()
-    ax1.legend(lines1 + lines2, labels1 + labels2, loc="best")
+    ax1.legend(lines1 + lines2, labels1 + labels2, loc="lower right")
 
     plt.tight_layout()
 
