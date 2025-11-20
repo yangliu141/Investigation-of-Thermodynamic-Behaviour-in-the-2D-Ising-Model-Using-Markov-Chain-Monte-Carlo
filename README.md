@@ -126,11 +126,11 @@ Before installation, make sure you have:
 
 ## Workflow
 ### List of tasks:
-4) Validation using $L=2$: This will output thermodynamic observables, as well as a plot showing convergence against analytical results
+4) Validation Using $L=2$: This will output thermodynamic observables, as well as a plot showing convergence against analytical results
 5) Burn-in: Will find the current state energy per spin at a given Monte Carlo cycle and average energy per spin for samples up to and including the current Monte Carlo cycle as functions of cycles. The plot can be used to investigate burn-in behaviour.
-6) Probability distribution estimation: Approximates the probability distribution by plotting a normalised histogram of $\langle \epsilon \rangle$ values
-7) Parallelisability: performs parallelisation over various temperatures for 1,2,4 and 8 threads, and gives time taken for each.
-8) Phase transitions: performs MCMC evolutions over 24 different temperatures in the range [2.2,2.35] and computes thermodynamic observables.
+6) Probability Distribution Estimation: Approximates the probability distribution by plotting a normalised histogram of $\langle \epsilon \rangle$ values
+7) Parallelisability: Performs parallelisation over various temperatures for 1,2,4 and 8 threads, and gives time taken for each.
+8) Phase Transitions: Performs MCMC evolutions over 24 different temperatures in the range [2.2,2.35] and computes thermodynamic observables.
 
 ### Suggested workflow:
 1. Compile the project, and run the selected task (x is task number). Automatically plots results.
