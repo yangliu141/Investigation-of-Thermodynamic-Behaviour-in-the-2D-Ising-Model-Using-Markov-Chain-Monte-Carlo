@@ -31,8 +31,8 @@ Before installation, make sure you have:
 
 1. Clone the repository:
    ```bash
-   git clone https://github.uio.no/willism/FYS_3150_Project_4.git
-   cd FYS_3150_Project_4
+   git clone https://github.uio.no/willism/Investigation-of-Thermodynamic-Behaviour-in-the-2D-Ising-Model-Using-Markov-Chain-Monte-Carlo.git
+   cd Investigation-of-Thermodynamic-Behaviour-in-the-2D-Ising-Model-Using-Markov-Chain-Monte-Carlo
    ```
 
 2. Install dependencies:
