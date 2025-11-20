@@ -118,7 +118,7 @@ int main(int argc, char* argv[]) {
         for (double T : {1.0, 2.4}) {
             Ising model(L, T);
             model.initialize(false); // true: ordered initial state
-            model.run_MCMC(cycles, rng);
+            model.run_MCMC(cycles, rng, true); // burn-in enabled
 
             // Run the Python script to plot the results
             std::vector<double> epsilon_per_cycle = model.energy_per_cycle;
