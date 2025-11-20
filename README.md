@@ -1,7 +1,7 @@
-# Genius Title - Make changes to this file as we go, same template as last project
+# Monte Carlo Investigation of Thermodynamic Behaviour in the 2D Ising Model
 ---
 
-## Description (FROM PREVIOUS PROJECT)
+## Description
 
 This project explores the 2D Ising model using Markov Chain Monte Carlo simulations with the Metropolis algorithm. We first validate our implementation on $2 \times 2$ lattice. Then we approximate the probability distribution for a lattice of size L = 20, investigate phase transitions for different lattices and burn-in behaviour.
 
