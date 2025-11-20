@@ -44,7 +44,9 @@ Before installation, make sure you have:
    
    Running `.py` files:
    ```bash
-   python file_name.py
+   python plotting/file_name.py
+   -run all python files from the main_files directory
+   -phase.py should be run like: python plotting/phase.py args  // where args is any combination of the matrix sizes you want to plot for (and have precomputed csv files for in Results)
    ```
 
    Running `.cpp` files:
