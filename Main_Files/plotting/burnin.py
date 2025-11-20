@@ -49,7 +49,7 @@ def plot_energy(file, title, save = False):
 
     ax.set_xscale('log')
     ax.set_xlabel("Monte Carlo cycles", fontsize=12)
-    ax.set_ylabel("Energy per spin ε", fontsize=12)
+    ax.set_ylabel(r"Energy per spin $\epsilon$ [$J$]", fontsize=12)
     if title:
         ax.set_title(title)
     ax.legend()
@@ -60,4 +60,4 @@ def plot_energy(file, title, save = False):
     plt.show()
 
 
-plot_energy("../cycles_vs_energy.txt",None,True)
+plot_energy("../Results/cycles_vs_energy.txt",None,True)
