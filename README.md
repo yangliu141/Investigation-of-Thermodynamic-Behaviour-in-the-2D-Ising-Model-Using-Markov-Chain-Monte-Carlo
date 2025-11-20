@@ -66,14 +66,14 @@ Before installation, make sure you have:
 ## Folder Structure
 
 ### `Main_Files/`
-- **Purpose:** Contains folders /include, /plotting and /source, in addition to a main.cpp file which is used to run all experiments.
-- **You can add:** 
+- **Purpose:** Contains folders `/include`, `/plotting` and `/source`, in addition to a `main.cpp` file which is used to run all experiments.
+- **You can add:** Another file containing a main function for running other experiments.
 - **Avoid:** Removing the main.cpp from this folder and the three folders, as they are necessary for generating results.
 
 ---
 
 ### `Main_Files/include`
-- **Purpose:** Contains header files (`Ising.h` and `functions.h`) used by the simulation 
+- **Purpose:** Contains the header files `Ising.h` and `functions.h` used in the simulations. 
 - **You can add:** New `.h` files for new classes and extended functionality.
 - **Avoid:** Removing files from this folder, as they are necessary for running the other files.
 
@@ -90,7 +90,9 @@ Before installation, make sure you have:
 - **Avoid:** Deleting any files as they are essential for generating results.
 ---
 ### `Results`
-- **Purpose:** Folder including output plots and csv results for longer simulations.
+- **Purpose:** Folder including output plots and `.csv` results for longer simulations.
+- **You can add:** New results from new files you generate.
+- **Avoid:** Deleting files without knowing you no longer need the results.
 ---
 ### `README.md`
 - **Purpose:** This file provides project context and documentation.
@@ -98,8 +100,7 @@ Before installation, make sure you have:
 - **Avoid:** Leaving it outdated when major changes are made.
 ---
 
-### `Investigation of Thermodynamic Behaviour
-in the 2D Ising Model Using Markov Chain Monte Carlo.pdf`
+### `Investigation of Thermodynamic Behaviour in the 2D Ising Model Using Markov Chain Monte Carlo.pdf`
 - **Purpose:** The written report based on this repository
 - **You can:** Read it for a detailed explanation of the implementation and findings
 - **Avoid:** Using the contents of this file without citing it properly
