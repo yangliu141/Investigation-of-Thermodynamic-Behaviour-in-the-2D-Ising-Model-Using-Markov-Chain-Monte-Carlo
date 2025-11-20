@@ -120,11 +120,12 @@ in the 2D Ising Model Using Markov Chain Monte Carlo.pdf`
 
 ## Workflow
 List of tasks:
-4. Validation using $L=2$: This will output thermodynamic observables, as well as a plot showing convergence against analytical results
-5. Burn-in:    
-6. Probability distribution estimation: Approximates the probability distribution by plotting a normalised histogram of $\langle \epslion \rangle$ values
-7. 
-8. 
+4) Validation using $L=2$: This will output thermodynamic observables, as well as a plot showing convergence against analytical results
+5) Burn-in:    
+6) Probability distribution estimation: Approximates the probability distribution by plotting a normalised histogram of $\langle \epsilon \rangle$ values
+7) 
+8)
+
 Suggested workflow:
 1. Compile the project, and run the selected task (x is task number). Automatically plots results.
 2. You can plot saved results (csv files) by running python files directly.
