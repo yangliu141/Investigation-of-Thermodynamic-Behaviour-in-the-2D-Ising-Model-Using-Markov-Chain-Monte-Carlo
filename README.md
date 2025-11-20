@@ -1,4 +1,4 @@
-# Monte Carlo Investigation of Thermodynamic Behaviour in the 2D Ising Model
+# Investigation of Thermodynamic Behaviour in the 2D Ising Model Using Markov Chain Monte Carlo
 ---
 
 ## Description
@@ -95,7 +95,8 @@ Before installation, make sure you have:
 - **Avoid:** Leaving it outdated when major changes are made.
 ---
 
-### `Genius Title.pdf`
+### `Investigation of Thermodynamic Behaviour
+in the 2D Ising Model Using Markov Chain Monte Carlo.pdf`
 - **Purpose:** The written report based on this repository
 - **You can:** Read it for a detailed explanation of the implementation and findings
 - **Avoid:** Using the contents of this file without citing it properly
@@ -117,10 +118,17 @@ Before installation, make sure you have:
 
 
 
-## Workflow (FROM PREVIOUS PROJECT)
-1. Compile the project, and run the selected problem. Automatically plots results.
+## Workflow
+List of tasks:
+4. Validation using $L=2$: This will output thermodynamic observables, as well as a plot showing convergence against analytical results
+5. Burn-in:    
+6. Probability distribution estimation: Approximates the probability distribution by plotting a normalised histogram of $\langle \epslion \rangle$ values
+7. 
+8. 
+Suggested workflow:
+1. Compile the project, and run the selected task (x is task number). Automatically plots results.
 2. You can plot saved results (csv files) by running python files directly.
-3. (Optional) Modify initial conditions in `Main_Functions/`.
+3. (Optional) Modify initial conditions in `main.cpp/`.
 
 ## Authors
 Yang Liu, Lars-Martin Brubæk Gihle & William Schjerve Moe
