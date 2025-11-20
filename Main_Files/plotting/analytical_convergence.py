@@ -36,10 +36,10 @@ FIG_HEIGHT = FIG_WIDTH * 0.7  # adjust aspect ratio
 fig, ax = plt.subplots(figsize=(FIG_WIDTH, FIG_HEIGHT))
 
 # Plot differences
-ax.plot(df["cycle"], df["diff_eps"], label=r"$\epsilon$ difference", linewidth=1.5)
-ax.plot(df["cycle"], df["diff_abs_m"], label=r"$|m|$ difference", linewidth=1.5)
-ax.plot(df["cycle"], df["diff_heat"], label="Heat capacity difference", linewidth=1.5)
-ax.plot(df["cycle"], df["diff_sucept"], label="Susceptibility difference", linewidth=1.5)
+ax.plot(df["cycle"], df["diff_eps"], label=r"$ \Delta \langle \epsilon \rangle$ [$J$]", linewidth=1.5)
+ax.plot(df["cycle"], df["diff_abs_m"], label=r"$ \Delta \langle |m| \rangle$ [1]", linewidth=1.5)
+ax.plot(df["cycle"], df["diff_heat"], label=r" $\Delta C_V/N$ [$k_B$]", linewidth=1.5)
+ax.plot(df["cycle"], df["diff_sucept"], label=r"$\Delta \chi/N$ [$1/J$]", linewidth=1.5)
 
 # Zero line
 ax.axhline(0, color="black", linewidth=0.8, linestyle="--")
