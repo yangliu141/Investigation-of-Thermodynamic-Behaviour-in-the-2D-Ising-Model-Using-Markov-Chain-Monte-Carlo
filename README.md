@@ -91,7 +91,7 @@ Before installation, make sure you have:
 - **Avoid:** Leaving it outdated when major changes are made.
 ---
 
-### `Simulating Ion Movements in a Penning Trap Using 4th Order Runge Kutta.pdf`
+### `Genius Title.pdf`
 - **Purpose:** The written report based on this repository
 - **You can:** Read it for a detailed explanation of the implementation and findings
 - **Avoid:** Using the contents of this file without citing it properly

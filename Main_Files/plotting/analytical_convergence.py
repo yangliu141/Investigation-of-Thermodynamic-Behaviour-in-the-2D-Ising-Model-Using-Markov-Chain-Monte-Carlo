@@ -48,6 +48,7 @@ ax.axhline(0, color="black", linewidth=0.8, linestyle="--")
 ax.set_xlabel("Cycle")
 ax.set_ylabel("Difference from analytical")
 ax.set_yscale("log")
+ax.set_ylim(1e-8, 1e2)
 ax.legend()
 plt.tight_layout()
 
