@@ -42,14 +42,14 @@ def plot_energy(file, title, save = False):
     ax.plot(n_MC_cycles, eps_T10_o, '-', color='#4daf4a', alpha=0.4, linewidth=1.0)
     ax.plot(n_MC_cycles, eps_T24_u, '-', color='#e41a1c', alpha=0.4, linewidth=1.0)
     ax.plot(n_MC_cycles, eps_T24_o, '-', color='#984ea3', alpha=0.4, linewidth=1.0)
-    ax.plot(n_MC_cycles, mean_eps_T10_u, '-', linewidth=2.0, color='#377eb8', label='$T=1.0$ $J/k_{B}$, unordered')
-    ax.plot(n_MC_cycles, mean_eps_T10_o, '-', linewidth=2.0, color='#4daf4a', label='$T=1.0$ $J/k_{B}$, ordered')
-    ax.plot(n_MC_cycles, mean_eps_T24_u, '-', linewidth=2.0, color='#e41a1c', label='$T=2.4$ $J/k_{B}$, unordered')
-    ax.plot(n_MC_cycles, mean_eps_T24_o, '-', linewidth=2.0, color='#984ea3', label='$T=2.4$ $J/k_{B}$, ordered')
+    ax.plot(n_MC_cycles, mean_eps_T10_u, '-', linewidth=2.0, color='#377eb8', label='$T=1.0$ [$J/k_{B}$], unordered')
+    ax.plot(n_MC_cycles, mean_eps_T10_o, '-', linewidth=2.0, color='#4daf4a', label='$T=1.0$ [$J/k_{B}$], ordered')
+    ax.plot(n_MC_cycles, mean_eps_T24_u, '-', linewidth=2.0, color='#e41a1c', label='$T=2.4$ [$J/k_{B}$], unordered')
+    ax.plot(n_MC_cycles, mean_eps_T24_o, '-', linewidth=2.0, color='#984ea3', label='$T=2.4$ [$J/k_{B}$], ordered')
 
     ax.set_xscale('log')
     ax.set_xlabel("Monte Carlo cycles", fontsize=12)
-    ax.set_ylabel("Energy per spin ε", fontsize=12)
+    ax.set_ylabel(r"Energy per spin $\epsilon$ [$J$]", fontsize=12)
     if title:
         ax.set_title(title)
     ax.legend()
@@ -60,4 +60,4 @@ def plot_energy(file, title, save = False):
     plt.show()
 
 
-plot_energy("../cycles_vs_energy.txt",None,True)
+plot_energy("../Results/cycles_vs_energy.txt",None,True)

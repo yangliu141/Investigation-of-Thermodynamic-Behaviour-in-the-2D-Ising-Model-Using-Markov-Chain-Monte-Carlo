@@ -41,12 +41,11 @@ fig, ax = plt.subplots(figsize=(FIG_WIDTH, FIG_HEIGHT))
 ax.hist(data, bins='auto', density=True, alpha=0.7, color='#377eb8', edgecolor='black')
 
 # Labels and title
-ax.set_xlabel("Energy per Spin ε")
+ax.set_xlabel(r"Energy per Spin $\epsilon$ [$J$]")
 ax.set_ylabel("Probability Density")
-ax.set_title(f"Histogram of Energy per Spin at T={temperature}")
 
 # Text box with temperature and cycles
-text = f"T = {temperature}\nCycles = {cycles}"
+text = f"T = {temperature} [$J/k_B$]\nCycles = {cycles}"
 ax.text(
     0.02, 0.98, text,
     transform=ax.transAxes,

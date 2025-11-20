@@ -98,7 +98,7 @@ int main(int argc, char* argv[]) {
         }
         outfile.close();
 
-        //Run pythong file for plotting
+        //Run python file for plotting
         std::cout << "\nRunning Python script burnin.py...\n";
         int ret = system("python ./plotting/burnin.py");
         if (ret != 0) {
@@ -253,5 +253,5 @@ int main(int argc, char* argv[]) {
 
 
 // on mac, install GNU compiler and armadillo using brew. 
-    //compile with with: g++-12 source/*.cpp -o main.bin -Iinclude main.cpp -I/opt/homebrew/include -L/opt/homebrew/lib -std=c++20 -larmadillo -fopenmp
+//compile with with: g++-12 source/*.cpp -o main.bin -Iinclude main.cpp -I/opt/homebrew/include -L/opt/homebrew/lib -std=c++20 -larmadillo -fopenmp
 // run with ./main.bin x opt:Nc opt:T opt:thr opt:L' where x is the task, Nc is number of cycles, T is temperature, thr is the number of threads, and the lattice is LxL dimensions
