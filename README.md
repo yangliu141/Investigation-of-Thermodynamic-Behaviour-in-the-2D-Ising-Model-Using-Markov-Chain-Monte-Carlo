@@ -50,6 +50,7 @@ Before installation, make sure you have:
    ```
 
    Running `.cpp` files:
+   
    Compiling:
    ```bash
    g++-12 source/*.cpp -o main.bin -Iinclude main.cpp -I/opt/homebrew/include -L/opt/homebrew/lib -std=c++20 -larmadillo -fopenmp
