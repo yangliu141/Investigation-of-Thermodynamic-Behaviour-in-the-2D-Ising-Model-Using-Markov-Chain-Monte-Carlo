@@ -101,7 +101,7 @@ Before installation, make sure you have:
 - **Avoid:** Using the contents of this file without citing it properly
 ---
 
-## Description of Crucial Files (FROM PREVIOUS PROJECT)
+## Description of Crucial Files
 ### Files in `source/`
 - `Ising.cpp` Includes main Ising class and logic used to run simulations.
 - `functions.cpp`Includes function used for the burn-in simulation.
@@ -112,6 +112,8 @@ Before installation, make sure you have:
 ### Files in `Plotting/`
 - `phase.py`- Performs plotting for the phase transition analysis.
 - `Onsager.py`- Performs linear regression to estimate the infinite lattice critical temperature. Doesn't directly create plots.
+- `histogram.py`- Generates a histogram of $\langle \epsilon \rangle$ values, for a given temperature.
+- `analytical_convergence` - Generates a plot of the difference between simulated observables and analytical calculations per MCMC cycle. 
 
 
 
