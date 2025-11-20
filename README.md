@@ -118,14 +118,16 @@ Before installation, make sure you have:
 - `phase.py`- Performs plotting for the phase transition analysis.
 - `Onsager.py`- Performs linear regression to estimate the infinite lattice critical temperature. Doesn't directly create plots.
 - `histogram.py`- Generates a histogram of $\langle \epsilon \rangle$ values, for a given temperature.
-- `analytical_convergence` - Generates a plot of the difference between simulated observables and analytical calculations per MCMC cycle. 
+- `analytical_convergence` - Generates a plot of the difference between simulated observables and analytical calculations per MCMC cycle.
+- `burnin` - Generates a plot of the energy per spin at a given Monte Carlo cycle and average energy per spin for samples up to and including the current Monte Carlo cycle as functions of cycles.
+
 
 
 
 ## Workflow
 ### List of tasks:
 4) Validation using $L=2$: This will output thermodynamic observables, as well as a plot showing convergence against analytical results
-5) Burn-in: Will plot the current state energy per spin at a given Monte Carlo cycle and average energy per spin for samples up to and including the current Monte Carlo cycle as functions of cycles. The plot can be used to investigate burn-in behaviour.
+5) Burn-in: Will find the current state energy per spin at a given Monte Carlo cycle and average energy per spin for samples up to and including the current Monte Carlo cycle as functions of cycles. The plot can be used to investigate burn-in behaviour.
 6) Probability distribution estimation: Approximates the probability distribution by plotting a normalised histogram of $\langle \epsilon \rangle$ values
 7) Parallelisability: performs parallelisation over various temperatures for 1,2,4 and 8 threads, and gives time taken for each.
 8) Phase transitions: performs MCMC evolutions over 24 different temperatures in the range [2.2,2.35] and computes thermodynamic observables.
