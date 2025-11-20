@@ -1,7 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
 import sys
-import os
 
 # Get command line arguments legend data
 try:

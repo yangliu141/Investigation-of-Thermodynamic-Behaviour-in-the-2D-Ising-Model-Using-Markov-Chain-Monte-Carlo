@@ -24,15 +24,15 @@ Before installation, make sure you have:
 - Python 3.10 or higher
 - pip 22+
 - Git
-- Ability to run `.cpp` files
 - Armadillo library
+- OpenMP-enabled C++ compiler (We used GNU)
 
 ## Installation (FROM PREVIOUS PROJECT)
 
 1. Clone the repository:
    ```bash
-   git clone https://github.uio.no/willism/Simulating-Particles-in-a-Penning-Trap.git
-   cd Simulating-Particles-in-a-Penning-Trap
+   git clone https://github.uio.no/willism/FYS_3150_Project_4.git
+   cd FYS_3150_Project_4
    ```
 
 2. Install dependencies:
