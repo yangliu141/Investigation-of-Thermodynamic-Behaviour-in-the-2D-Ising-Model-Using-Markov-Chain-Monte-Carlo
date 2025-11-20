@@ -214,6 +214,7 @@ int main(int argc, char* argv[]) {
                     chi[i] = (model.susceptibility(model.mean_m_sq, model.mean_abs_m));
                 }
             }
+            // Export results to CSV for plotting
             std::ofstream file("../Results/" + std::to_string(L) + ".csv");
             file << "T,mean_eps,mean_abs_m,C_v,chi\n";
             for (int i = 0; i < temps; i++){
@@ -235,23 +236,13 @@ int main(int argc, char* argv[]) {
         } else {
             std::cout << "Python script finished.\n";
         }
-        /*
-        for (int L : Ls){
-            int ret2 = system(("../Results/" + std::to_string(L) + ".csv").c_str());
-            if (ret2 != 0) {
-                std::cerr << "Failed to delete temporary CSV file.\n";
-            } else {
-                std::cout << "Temporary CSV file deleted.\n";
-            }
-        }
-        */
     }
 }
 
 
-
-
-
-// on mac, install GNU compiler and armadillo using brew. 
-//compile with with: g++-12 source/*.cpp -o main.bin -Iinclude main.cpp -I/opt/homebrew/include -L/opt/homebrew/lib -std=c++20 -larmadillo -fopenmp
-// run with ./main.bin x opt:Nc opt:T opt:thr opt:L' where x is the task, Nc is number of cycles, T is temperature, thr is the number of threads, and the lattice is LxL dimensions
+// ---------------------
+// Compiling and running
+// On mac, install GNU compiler and armadillo using brew. 
+// Compile with with: g++-12 source/*.cpp -o main.bin -Iinclude main.cpp -I/opt/homebrew/include -L/opt/homebrew/lib -std=c++20 -larmadillo -fopenmp
+// Run with ./main.bin x opt:Nc opt:T opt:thr opt:L' where x is the task, Nc is number of cycles, T is temperature, thr is the number of threads, and the lattice is LxL dimensions
+// For further detailes see README.md

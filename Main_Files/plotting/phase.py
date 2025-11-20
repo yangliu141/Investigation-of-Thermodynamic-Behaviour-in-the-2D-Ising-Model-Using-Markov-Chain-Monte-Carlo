@@ -32,11 +32,11 @@ def plot_TCL(L):
         "ytick.labelsize": 14,
     })
 
-    # Figure size (wider)
-    COLUMNWIDTH_PT = 246.0
+    # Figure size
+    COLUMNWIDTH_PT = 246.0 # LaTeX \columnwidth
     INCHES_PER_PT = 1 / 72.27
-    FIG_WIDTH = COLUMNWIDTH_PT * INCHES_PER_PT * 1.75  # wider figure
-    FIG_HEIGHT = FIG_WIDTH * 0.8
+    FIG_WIDTH = COLUMNWIDTH_PT * INCHES_PER_PT * 1.75 
+    FIG_HEIGHT = FIG_WIDTH * 0.8 # adjust aspect ratio
 
     fig, ax1 = plt.subplots(figsize=(FIG_WIDTH, FIG_HEIGHT))
 
